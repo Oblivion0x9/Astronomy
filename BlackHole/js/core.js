@@ -256,7 +256,28 @@ window.OZ = (function () {
     });
   }
 
+  /* pannelli sopra le scene 3D: richiudibili su mobile */
+  function initPanels() {
+    OZ.$$('.scene-section .panel').forEach((panel) => {
+      const b = document.createElement('button');
+      b.className = 'panel-toggle';
+      b.setAttribute('aria-expanded', 'true');
+      b.innerHTML = '<span>Nascondi</span><i>▾</i>';
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const closed = panel.classList.toggle('collapsed');
+        b.setAttribute('aria-expanded', String(!closed));
+        b.querySelector('span').textContent = closed ? 'Mostra' : 'Nascondi';
+        if (!closed) gsap.fromTo(panel.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.03, clearProps: 'transform' });
+        if (closed) { const r = panel.getBoundingClientRect(); if (r.top < 60 && OZ.lenis) OZ.lenis.scrollTo(panel, { offset: -80, duration: 0.8 }); }
+        setTimeout(() => ScrollTrigger.refresh(), 60);
+      });
+      panel.appendChild(b);
+    });
+  }
+
   OZ.initCore = () => {
+    initPanels();
     initTex();
     initScroll();
     initCursor();
