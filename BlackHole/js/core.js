@@ -182,6 +182,7 @@ window.OZ = (function () {
      ======================================================= */
   function initScroll() {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const lenis = new Lenis({
       lerp: 0.085,
       wheelMultiplier: 0.9,

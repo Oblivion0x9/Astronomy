@@ -3,7 +3,7 @@
    ========================================================= */
 (function () {
   const OZ = window.OZ;
-  const FRAME_COUNT = window.OZ_FRAMES || 554;
+  const FRAME_COUNT = window.OZ_FRAMES || 240;
   const HORIZON = 0.80;         // punto del video in cui si attraversa l'orizzonte
   const VIDEO_S = 55.33;        // durata originale del video (s)
 
@@ -163,11 +163,7 @@
       ScrollTrigger.create({
         trigger: '#hero',
         start: 'top top',
-        end: () => '+=' + Math.round(window.innerHeight * (OZ.isSmall() ? 6 : 7.5)),
-        pin: true,
-        pinSpacing: true,
-        scrub: true,
-        anticipatePin: 1,
+        end: 'bottom bottom',
         onUpdate: (st) => onScroll(st.progress),
         onRefresh: (st) => onScroll(st.progress),
       });
