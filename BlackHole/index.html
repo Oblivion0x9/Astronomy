@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ORIZZONTE — un viaggio di sola andata nello spaziotempo</title>
+<meta name="claude:search" content="Sito interattivo di fisica: una caduta dentro un buco nero guidata dallo scroll, poi simulazioni 3D di spaziotempo curvo, dilatazione del tempo, spaghettificazione, entropia, wormhole e costellazioni. Si esplora trascinando, toccando e inclinando il telefono. Stile cosmico scuro con arancio del disco di accrescimento.">
+<meta name="description" content="Cadi in un buco nero, piega lo spaziotempo, rallenta il tempo e attraversa un wormhole. Un'esperienza interattiva di fisica e matematica.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.0.18/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" aria-live="polite">
+  <div class="loader-ring"><span></span><span></span><span></span></div>
+  <div class="loader-text">
+    <div class="loader-title">Calibrando la singolarità</div>
+    <div class="loader-pct"><span id="loaderPct">0</span>%</div>
+  </div>
+  <div class="loader-eq" data-tex="r_s = \frac{2GM}{c^2}"></div>
+</div>
+
+<!-- ============ UI FISSA ============ -->
+<div id="cursor"><div class="c-dot"></div><div class="c-ring"></div></div>
+<div id="grain"></div>
+
+<header id="topbar">
+  <a href="#hero" class="brand" data-scrollto="#hero"><span class="brand-dot"></span>ORIZZONTE</a>
+  <button id="gyroBtn" class="pill" hidden><span class="pill-ico">◎</span><span class="pill-txt">Attiva il giroscopio</span></button>
+</header>
+
+<nav id="sidenav" aria-label="Sezioni">
+  <a href="#hero" data-label="La caduta"></a>
+  <a href="#spaziotempo" data-label="Spaziotempo"></a>
+  <a href="#orologi" data-label="Orologi"></a>
+  <a href="#buconero" data-label="Buco nero"></a>
+  <a href="#caduta" data-label="Cadere dentro"></a>
+  <a href="#freccia" data-label="Freccia del tempo"></a>
+  <a href="#wormhole" data-label="Wormhole"></a>
+  <a href="#macchina" data-label="Macchina del tempo"></a>
+  <a href="#cielo" data-label="Costellazioni"></a>
+  <a href="#nontempo" data-label="Il tempo non esiste"></a>
+  <a href="#equazioni" data-label="Equazioni"></a>
+</nav>
+
+<main id="smooth">
+
+<!-- ============ 0. HERO: CADUTA ============ -->
+<section id="hero">
+  <div class="hero-stage">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-copy" data-range="0,0.09">
+      <p class="kicker">Un viaggio di sola andata</p>
+      <h1 class="hero-title"><span>ORIZ</span><span>ZONTE</span></h1>
+      <p class="hero-sub">Scorri per cadere. Torna su per riavvolgere il tempo.</p>
+      <div class="scroll-hint"><span></span></div>
+    </div>
+
+    <div class="hero-line" data-range="0.12,0.27"><p>Ogni buco nero ha un confine invisibile:<br><em>l'orizzonte degli eventi</em>. Oltre quella linea, neppure la luce torna indietro.</p></div>
+    <div class="hero-line right" data-range="0.30,0.45"><p>Quella luce piegata non è un effetto speciale.<br>È <em>lo spazio stesso</em> che si curva sotto il peso della massa.</p></div>
+    <div class="hero-line" data-range="0.48,0.62"><p>Il gas del disco gira quasi alla velocità della luce.<br>Un lato brilla di più: <em>effetto Doppler relativistico</em>.</p></div>
+    <div class="hero-line right" data-range="0.64,0.78"><p>Il tuo orologio rallenta. Per chi ti guarda da lontano<br>ti stai <em>congelando</em>, sempre più rosso, sempre più lento.</p></div>
+    <div class="hero-line center" data-range="0.81,0.92"><p class="big">Hai attraversato l'orizzonte.</p><p>Adesso il futuro punta in una sola direzione: <em>il centro</em>.</p></div>
+    <div class="hero-line center" data-range="0.94,1.01"><p class="big">Benvenuto dall'altra parte.</p><p>Ora capiamo cosa ti è appena successo.</p></div>
+
+    <div class="hud" id="hud">
+      <div class="hud-row"><span class="hud-k">DISTANZA</span><span class="hud-v" id="hudR">60.00 r<sub>s</sub></span></div>
+      <div class="hud-row"><span class="hud-k">RITMO DEL TUO OROLOGIO</span><span class="hud-v" id="hudF">0.992</span></div>
+      <div class="hud-row"><span class="hud-k">TEMPO PROPRIO</span><span class="hud-v" id="hudT">00:00.0</span></div>
+      <div class="hud-row"><span class="hud-k">TEMPO PER CHI TI GUARDA</span><span class="hud-v" id="hudO">00:00.0</span></div>
+      <div class="hud-bar"><i id="hudBar"></i><b style="left:80%"></b></div>
+      <div class="hud-foot">stima per un buco nero supermassiccio · √(1 − r<sub>s</sub>/r)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. SPAZIOTEMPO ============ -->
+<section id="spaziotempo" class="scene-section">
+  <div class="gl-wrap" data-scene="spacetime"><canvas></canvas></div>
+  <div class="panel left reveal">
+    <p class="kicker">01 · Relatività generale</p>
+    <h2>La gravità non è una forza.<br><em>È una curva.</em></h2>
+    <p>Einstein capì che massa ed energia deformano il tessuto dello spaziotempo. I pianeti non sono "tirati": seguono la strada più dritta possibile in uno spazio curvo.</p>
+    <div class="eq" data-tex="G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu}"></div>
+    <p class="eq-cap">A sinistra la geometria, a destra la materia. <em>La materia dice allo spazio come curvarsi; lo spazio dice alla materia come muoversi.</em> (J. A. Wheeler)</p>
+    <div class="controls">
+      <label>Massa della stella <output id="stMassOut">1.0</output> M☉
+        <input type="range" id="stMass" min="0.2" max="3" step="0.01" value="1"></label>
+      <div class="btn-row">
+        <button class="btn" id="stBH">Collassa in buco nero</button>
+        <button class="btn ghost" id="stPlanet">+ Pianeta</button>
+        <button class="btn ghost" id="stReset">Reset</button>
+      </div>
+      <p class="hint"><span class="only-desk">Clicca</span><span class="only-touch">Tocca</span> la griglia per lanciare una nuova massa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. OROLOGI ============ -->
+<section id="orologi" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">02 · Dilatazione del tempo</p>
+      <h2>Due orologi.<br><em>Due tempi diversi.</em></h2>
+      <p>Il tempo non scorre uguale per tutti. Rallenta quando vai veloce e quando sei vicino a una grande massa. Non è un'illusione: i satelliti GPS devono correggere i loro orologi ogni giorno.</p>
+    </div>
+    <div class="clocks-grid reveal">
+      <div class="clock-card">
+        <div class="clock-tag">TU · lontano, fermo</div>
+        <canvas id="clockA" class="clock"></canvas>
+        <div class="clock-read" id="clockAread">0 s</div>
+      </div>
+      <div class="clock-mid">
+        <div class="factor"><span id="clkFactor">1.000</span><small>ritmo relativo</small></div>
+        <div class="clk-sentence" id="clkSentence">1 anno per te = 1 anno per lui</div>
+      </div>
+      <div class="clock-card warp">
+        <div class="clock-tag" id="clockBtag">VIAGGIATORE</div>
+        <canvas id="clockB" class="clock"></canvas>
+        <div class="clock-read" id="clockBread">0 s</div>
+      </div>
+    </div>
+    <div class="clock-controls reveal">
+      <div class="ctrl">
+        <label>Velocità <output id="vOut">0.000</output> c</label>
+        <input type="range" id="vSlider" min="0" max="0.9999" step="0.0001" value="0">
+        <div class="eq small" data-tex="\gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}}"></div>
+      </div>
+      <div class="ctrl">
+        <label>Distanza dal buco nero <output id="rOut">∞</output></label>
+        <input type="range" id="rSlider" min="-10" max="6" step="0.01" value="6">
+        <div class="eq small" data-tex="\dfrac{d\tau}{dt} = \sqrt{1 - \dfrac{r_s}{r}}\;\sqrt{1-\dfrac{v^2}{c^2}}"></div>
+      </div>
+      <div class="presets">
+        <button class="chip" data-preset="gps">🛰 Satellite GPS</button>
+        <button class="chip" data-preset="muon">⚛ Muoni cosmici</button>
+        <button class="chip" data-preset="twin">👯 Paradosso dei gemelli</button>
+        <button class="chip" data-preset="miller">🌊 Pianeta di Miller (Interstellar)</button>
+        <button class="chip" data-preset="reset">↺ Reset</button>
+      </div>
+      <div class="preset-note" id="presetNote">Muovi gli slider o scegli un esempio reale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BUCO NERO 3D ============ -->
+<section id="buconero" class="scene-section tall">
+  <div class="gl-wrap" data-scene="blackhole"><canvas></canvas></div>
+  <div class="panel left reveal">
+    <p class="kicker">03 · Anatomia di un buco nero</p>
+    <h2>Un buco nero<br><em>in tempo reale.</em></h2>
+    <p>Questa immagine è calcolata adesso, sul tuo dispositivo: ogni pixel è un raggio di luce che viene piegato dalla gravità seguendo le equazioni di Schwarzschild. <span class="only-desk">Trascina per girarci intorno.</span><span class="only-touch">Trascina di lato o inclina il telefono.</span></p>
+    <div class="eq" data-tex="ds^2 = -\left(1-\frac{r_s}{r}\right)c^2dt^2 + \frac{dr^2}{1-\frac{r_s}{r}} + r^2 d\Omega^2"></div>
+    <div class="chips" id="bhParts">
+      <button class="chip" data-part="horizon">Orizzonte degli eventi</button>
+      <button class="chip" data-part="photon">Sfera fotonica</button>
+      <button class="chip" data-part="isco">Ultima orbita stabile</button>
+      <button class="chip" data-part="disk">Disco di accrescimento</button>
+      <button class="chip" data-part="doppler">Doppler relativistico</button>
+      <button class="chip" data-part="lens">Lente gravitazionale</button>
+    </div>
+    <div class="info-card" id="bhInfo"><b>Tocca una parte</b> per scoprirla. La telecamera si sposterà per mostrartela.</div>
+    <div class="controls compact">
+      <label>Distanza <output id="bhDistOut">18</output> r<sub>s</sub><input type="range" id="bhDist" min="4" max="40" step="0.1" value="18"></label>
+      <label>Inclinazione <output id="bhIncOut">8</output>°<input type="range" id="bhInc" min="-80" max="80" step="0.5" value="8"></label>
+      <label class="check"><input type="checkbox" id="bhDoppler" checked> Effetto Doppler</label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CADERE DENTRO ============ -->
+<section id="caduta" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">04 · E se ci cadessi dentro?</p>
+      <h2>Spaghettificazione.<br><em>È un termine scientifico.</em></h2>
+      <p>La gravità tira i tuoi piedi più forte della tua testa. Lontano non te ne accorgi; vicino a un buco nero piccolo diventi... un lungo spaghetto. Paradossalmente, nei buchi neri <em>giganti</em> attraversi l'orizzonte senza sentire nulla.</p>
+    </div>
+    <div class="fall-grid reveal">
+      <div class="fall-stage">
+        <canvas id="fallCanvas"></canvas>
+        <div class="fall-view">
+          <button class="seg on" data-view="you">La vivi tu</button>
+          <button class="seg" data-view="friend">Ti guarda un amico</button>
+        </div>
+      </div>
+      <div class="fall-side">
+        <div class="seg-group" id="bhMassSel">
+          <button class="seg on" data-m="10">Stellare · 10 M☉</button>
+          <button class="seg" data-m="4.3e6">Sagittarius A* · 4,3 mln M☉</button>
+          <button class="seg" data-m="6.5e9">M87* · 6,5 mld M☉</button>
+        </div>
+        <label class="lbl">Distanza dal centro <output id="fallROut"></output>
+          <input type="range" id="fallR" min="0" max="1" step="0.0005" value="0"></label>
+        <div class="stats">
+          <div><small>Raggio dell'orizzonte</small><b id="fsRs">—</b></div>
+          <div><small>Differenza testa-piedi</small><b id="fsTidal">—</b></div>
+          <div><small>Diventi spaghetto a</small><b id="fsSpag">—</b></div>
+          <div><small>Tempo max dentro l'orizzonte</small><b id="fsTau">—</b></div>
+        </div>
+        <div class="eq small" data-tex="\Delta a \approx \frac{2GM}{r^3}\,L \qquad \tau_{\max} = \frac{\pi G M}{c^3}"></div>
+        <p class="verdict" id="fallVerdict"></p>
+        <button class="btn" id="fallPlay">▶ Lasciati cadere</button>
+      </div>
+    </div>
+
+    <div class="cones reveal">
+      <div class="cones-text">
+        <h3>Perché dentro non si esce?</h3>
+        <p>Ogni punto dello spaziotempo ha un <em>cono di luce</em>: il tuo futuro possibile. Avvicinandoti al buco nero i coni si inclinano. Dentro l'orizzonte <em>tutti</em> i futuri puntano al centro: la singolarità non è un luogo davanti a te, è un <em>momento</em> nel tuo futuro. Evitarla sarebbe come evitare il martedì prossimo.</p>
+        <label class="lbl">La tua posizione <output id="coneROut"></output>
+          <input type="range" id="coneR" min="0.15" max="4" step="0.01" value="3"></label>
+      </div>
+      <canvas id="coneCanvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. FRECCIA DEL TEMPO ============ -->
+<section id="freccia" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">05 · La freccia del tempo</p>
+      <h2>Perché possiamo andare<br><em>solo avanti?</em></h2>
+      <p>Le leggi del moto funzionano anche al contrario: un film di due palle da biliardo che si urtano ha senso anche riavvolto. Allora perché un uovo rotto non si ricompone mai? La risposta è una sola parola: <em>entropia</em>.</p>
+    </div>
+    <div class="entropy-grid reveal">
+      <div class="entropy-stage">
+        <canvas id="entCanvas"></canvas>
+        <div class="ent-ctrl">
+          <button class="btn" id="entOpen">Apri la paratia</button>
+          <button class="btn ghost" id="entReverse" disabled>⏪ Inverti il tempo</button>
+          <button class="btn ghost" id="entReset">Reset</button>
+        </div>
+      </div>
+      <div class="entropy-side">
+        <canvas id="entGraph"></canvas>
+        <div class="eq" data-tex="S = k_B \ln \Omega \qquad \Delta S \geq 0"></div>
+        <p><b>Ω</b> conta in quanti modi le particelle possono disporsi. "Tutte a sinistra" si ottiene in pochissimi modi; "sparse ovunque" in un numero astronomico. Il sistema non <em>vuole</em> il disordine: semplicemente ci finisce, perché è enormemente più probabile.</p>
+        <div class="prob">
+          <label>Particelle <output id="probNOut">10</output></label>
+          <input type="range" id="probN" min="1" max="100" step="1" value="10">
+          <div class="prob-res">Probabilità che tornino tutte a sinistra da sole: <b id="probRes">1 su 1024</b></div>
+        </div>
+        <p class="note">Il tempo "scorre" nella direzione in cui l'entropia cresce. E ricordiamo il passato, non il futuro, perché il Big Bang è partito con un'entropia bassissima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. WORMHOLE ============ -->
+<section id="wormhole" class="scene-section tall">
+  <div class="gl-wrap" data-scene="wormhole"><canvas></canvas></div>
+  <div class="panel right reveal">
+    <p class="kicker">06 · Ponti di Einstein-Rosen</p>
+    <h2>E se potessimo<br><em>tornare indietro?</em></h2>
+    <p>Le equazioni di Einstein permettono delle "scorciatoie": tunnel che collegano due punti lontani dello spaziotempo. Per tenerli aperti servirebbe <em>materia esotica</em> con energia negativa. Non ne abbiamo mai vista in quantità, ma la fisica non la esclude.</p>
+    <div class="eq" data-tex="ds^2 = -c^2dt^2 + d\ell^2 + (b_0^2 + \ell^2)\,d\Omega^2"></div>
+    <p class="hint"><span class="only-desk">Tieni premuto</span><span class="only-touch">Tieni il dito premuto</span> per accelerare dentro il tunnel. <span class="only-touch">Inclina il telefono per sterzare.</span><span class="only-desk">Muovi il mouse per sterzare.</span></p>
+    <div class="warp-meter"><span>VELOCITÀ</span><i id="warpBar"></i><b id="warpVal">0.20 c</b></div>
+  </div>
+</section>
+
+<!-- ============ 7. MACCHINA DEL TEMPO ============ -->
+<section id="macchina" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">07 · La macchina del tempo di Thorne</p>
+      <h2>Potresti tornare nel passato.<br><em>Ma non prima della macchina.</em></h2>
+      <p>Nel 1988 Kip Thorne (poi Nobel 2017) mostrò come trasformare un wormhole in una macchina del tempo: lasci una bocca sulla Terra e porti l'altra in viaggio a velocità relativistica. Gli orologi delle due bocche si sfasano... e il tunnel collega <em>due anni diversi</em>.</p>
+    </div>
+    <div class="tm-grid reveal">
+      <canvas id="tmCanvas"></canvas>
+      <div class="tm-side">
+        <label class="lbl">Anno di costruzione <output id="tmYOut">2100</output>
+          <input type="range" id="tmY" min="2030" max="2300" step="1" value="2100"></label>
+        <label class="lbl">Velocità della bocca B <output id="tmVOut">0.990</output> c
+          <input type="range" id="tmV" min="0.3" max="0.9999" step="0.0001" value="0.99"></label>
+        <label class="lbl">Durata del viaggio (per la Terra) <output id="tmTOut">20</output> anni
+          <input type="range" id="tmT" min="2" max="80" step="1" value="20"></label>
+        <label class="lbl">Entri nella bocca B nell'anno <output id="tmEOut"></output>
+          <input type="range" id="tmE" min="0" max="1" step="0.001" value="0.3"></label>
+        <div class="tm-result">
+          <div><small>Esci dalla bocca A nell'anno</small><b id="tmExit">—</b></div>
+          <div><small>Salto indietro</small><b id="tmJump">—</b></div>
+          <div class="limit"><small>Il più lontano possibile nel passato</small><b id="tmMin">—</b></div>
+        </div>
+        <div class="eq small" data-tex="\Delta t = T\left(1 - \frac{1}{\gamma}\right) \quad\Rightarrow\quad t_{\min} = t_0 + \frac{T}{\gamma} \;\geq\; t_0"></div>
+        <p class="note">Ecco perché nessun viaggiatore del futuro è mai venuto a trovarci: una macchina del tempo così può portarti indietro <em>al massimo fino al giorno in cui è stata accesa</em>. Il passato prima di allora non è collegato a niente.</p>
+      </div>
+    </div>
+
+    <div class="paradox reveal">
+      <h3>Ma i paradossi?</h3>
+      <div class="flip-grid">
+        <button class="flip"><div class="f-in"><div class="f-front"><span>⚠</span><b>Il paradosso del nonno</b><small>tocca per girare</small></div><div class="f-back">Torni indietro e impedisci ai tuoi nonni di conoscersi. Allora non nasci... e quindi non puoi tornare indietro a impedirlo. Una contraddizione logica: per questo molti fisici pensano che qualcosa debba impedirlo.</div></div></button>
+        <button class="flip"><div class="f-in"><div class="f-front"><span>∞</span><b>Autoconsistenza di Novikov</b><small>tocca per girare</small></div><div class="f-back">La storia è una sola e coerente. Se torni indietro, tutto ciò che fai era già successo. Thorne e colleghi lo verificarono con palle da biliardo nei wormhole: per ogni situazione esisteva sempre una traiettoria senza paradossi.</div></div></button>
+        <button class="flip"><div class="f-in"><div class="f-front"><span>⑂</span><b>Molti mondi</b><small>tocca per girare</small></div><div class="f-back">Nell'interpretazione a molti mondi della meccanica quantistica, tornare indietro ti porterebbe in un ramo diverso della realtà. Cambi la storia, ma non la <em>tua</em>.</div></div></button>
+        <button class="flip"><div class="f-in"><div class="f-front"><span>🛡</span><b>Protezione della cronologia</b><small>tocca per girare</small></div><div class="f-back">Stephen Hawking ipotizzò che le fluttuazioni quantistiche crescano senza limite proprio mentre la macchina del tempo si forma, distruggendola. Scherzava: «La prova migliore è che non siamo invasi da turisti del futuro».</div></div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. COSTELLAZIONI ============ -->
+<section id="cielo" class="scene-section tall">
+  <div class="gl-wrap" data-scene="sky"><canvas></canvas><div id="skyLabels"></div></div>
+  <div class="panel left slim reveal">
+    <p class="kicker">08 · Il cielo è una macchina del tempo</p>
+    <h2>Guardare lontano<br><em>è guardare indietro.</em></h2>
+    <p>La luce viaggia a 299 792 km/s, ma lo spazio è enorme. Ogni stella che vedi è un messaggio partito anni, secoli o millenni fa. <span class="only-touch">Attiva il giroscopio e punta il telefono verso il cielo.</span><span class="only-desk">Trascina per esplorare,</span> tocca una stella o una costellazione.</p>
+    <div class="eq small" data-tex="t = \frac{d}{c}"></div>
+    <div class="chips" id="constList"></div>
+    <button class="btn ghost" id="planetBtn" hidden>◎ Modalità planetario</button>
+  </div>
+  <div class="star-card" id="starCard" hidden>
+    <button class="x" id="starClose" aria-label="Chiudi">×</button>
+    <small id="scConst"></small>
+    <h3 id="scName"></h3>
+    <div class="sc-dist"><b id="scLy"></b><span>anni luce</span></div>
+    <p id="scText"></p>
+  </div>
+</section>
+
+<!-- ============ 9. IL TEMPO NON ESISTE ============ -->
+<section id="nontempo" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">09 · E se il tempo non esistesse?</p>
+      <h2>"Adesso" è<br><em>una questione di punti di vista.</em></h2>
+      <p>Per la relatività non esiste un "adesso" uguale per tutto l'universo. Due eventi simultanei per te possono non esserlo per qualcuno che si muove. Muovi l'osservatore <span class="only-touch">(o inclina il telefono)</span> e guarda l'ordine degli eventi cambiare.</p>
+    </div>
+    <div class="mk-grid reveal">
+      <canvas id="mkCanvas"></canvas>
+      <div class="mk-side">
+        <label class="lbl">Velocità dell'osservatore <output id="mkVOut">0.00</output> c
+          <input type="range" id="mkV" min="-0.85" max="0.85" step="0.005" value="0"></label>
+        <div class="mk-order"><small>Ordine degli eventi per questo osservatore</small><div id="mkOrder"></div></div>
+        <div class="eq small" data-tex="t' = \gamma\left(t - \frac{v\,x}{c^2}\right)"></div>
+        <p class="note">Le coppie di eventi che si possono influenzare (dentro il cono di luce) mantengono sempre lo stesso ordine: la causalità è salva. Le altre no.</p>
+      </div>
+    </div>
+    <div class="ideas reveal">
+      <article class="idea"><span class="idea-n">i.</span><h3>L'universo a blocco</h3><p>Se il "presente" dipende da chi guarda, forse passato, presente e futuro esistono tutti insieme, come le pagine di un libro già scritto. Einstein scrisse: <em>«La distinzione tra passato, presente e futuro è solo un'illusione, anche se ostinata.»</em></p></article>
+      <article class="idea"><span class="idea-n">ii.</span><h3>Un'equazione senza t</h3><p>Provando a unire relatività e meccanica quantistica, Wheeler e DeWitt ottennero un'equazione dell'universo intero in cui il tempo <em>scompare</em>:</p><div class="eq small" data-tex="\hat{H}\,\Psi = 0"></div></article>
+      <article class="idea"><span class="idea-n">iii.</span><h3>Il tempo che emerge</h3><p>Fisici come Carlo Rovelli propongono che il tempo non sia un ingrediente fondamentale, ma qualcosa che <em>emerge</em>, come la temperatura emerge dal moto di miliardi di atomi. A livello profondo ci sarebbero solo relazioni tra eventi.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. EQUAZIONI ============ -->
+<section id="equazioni" class="std-section">
+  <div class="wrap">
+    <div class="sec-head reveal center">
+      <p class="kicker">10 · Il codice sorgente</p>
+      <h2>Le equazioni<br><em>dietro a tutto questo.</em></h2>
+      <p>Tocca una carta per capire cosa dice.</p>
+    </div>
+    <div class="eq-cards" id="eqCards"></div>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale">
+  <div class="finale-in reveal">
+    <p class="kicker">Fine del viaggio</p>
+    <h2>L'unico viaggio nel passato<br><em>che posso offrirti.</em></h2>
+    <button class="btn big" id="rewind">⏪ Riavvolgi il tempo</button>
+    <p class="tiny">Il video tornerà indietro mentre risali. Uscirai dal buco nero: nella realtà, purtroppo, non si può.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/spacetime.js"></script>
+<script src="js/clocks.js"></script>
+<script src="js/blackhole.js"></script>
+<script src="js/fall.js"></script>
+<script src="js/entropy.js"></script>
+<script src="js/wormhole.js"></script>
+<script src="js/timemachine.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/block.js"></script>
+<script src="js/equations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
