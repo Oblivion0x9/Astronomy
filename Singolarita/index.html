@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>SINGOLARITÀ</title>
+<meta name="description" content="Cadi in un buco nero. Hackera un satellite. Scopri quanto ti stai muovendo, perché la materia non sta mai ferma e cosa c'è oltre il confine dell'universo osservabile.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.18/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- ================= INGRESSO AUTOMATICO ================= -->
+<div id="intro">
+  <canvas id="bhCanvas"></canvas>
+  <div class="intro-red"></div>
+  <div class="intro-eqs" id="introEqs"></div>
+  <div class="intro-say" id="introSay"></div>
+  <div class="intro-hud" id="introHud" hidden>
+    <div><span>DISTANZA</span><b id="ihR">—</b></div>
+    <div><span>IL TUO TEMPO</span><b id="ihT">—</b></div>
+    <div><span>TEMPO FUORI</span><b id="ihO">—</b></div>
+  </div>
+  <button id="stopBtn" class="ghost-btn" hidden>fermati</button>
+  <button id="skipBtn" class="skip" hidden>salta ›</button>
+  <div class="gate" id="gate">
+    <p class="gate-warn">attenzione</p>
+    <h1>SINGOLARITÀ</h1>
+    <p class="gate-txt">Davanti a te c'è un buco nero.<br>Una volta superato l'orizzonte,<br><em>non si torna indietro.</em></p>
+    <button id="enterBtn" class="enter">Entra</button>
+    <button id="enterSilent" class="quiet">entra senza audio</button>
+    <p class="gate-hint">consigliato: cuffie, luce spenta</p>
+  </div>
+  <div class="cursor-end" id="cursorEnd"><span id="endTxt"></span><i>_</i></div>
+</div>
+
+<button id="muteBtn" class="mute" hidden aria-label="Audio">♪</button>
+<div id="eqBg" aria-hidden="true"></div>
+
+<main id="site">
+
+<section id="dentro" class="hero-in">
+  <p class="eyebrow">r &lt; r<sub>s</sub></p>
+  <h2 class="huge">Sei dentro.</h2>
+  <p class="lead">Fuori, l'universo continua senza di te. Qui hai ancora un po' di tempo. Usalo per capire come funziona tutto.</p>
+  <div class="down">scorri ↓</div>
+</section>
+
+<!-- ================= HACKING ================= -->
+<section class="blk" id="hack">
+  <div class="head reveal">
+    <p class="eyebrow">01 · sfida · cybersecurity spaziale</p>
+    <h2>Prendi il controllo<br><em>di un satellite.</em></h2>
+    <p>Il CubeSat <b>PARTHENOPE-1</b> passa sopra di te solo per pochi minuti alla volta. Trova le porte aperte, leggi la sua telemetria, entra e scatta una foto della Terra. È tutto simulato: nessun satellite vero è stato maltrattato.</p>
+  </div>
+  <div class="hack reveal">
+    <div class="sky"><canvas id="skyCanvas"></canvas><div class="sky-tag" id="passTag">—</div></div>
+    <div class="term" id="term">
+      <div class="term-out" id="termOut"></div>
+      <form class="term-in" id="termForm" autocomplete="off"><span class="ps1">oblivion@ground:~$</span><input id="termInput" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="send"></form>
+    </div>
+    <div class="sugg" id="sugg"></div>
+    <div class="hack-row"><button class="chip" id="hintBtn">💡 Suggerimento</button><button class="chip ghost" id="hackReset">↺ Ricomincia</button><span class="prog" id="hackProg">0 / 7</span></div>
+    <details><summary>Perché è realistico</summary>
+      <p>I satelliti sono computer in orbita: hanno porte, servizi, password e radio. Molti piccoli satelliti sono stati costruiti in fretta, con canali senza cifratura, porte di debug dimenticate e credenziali di default. Nel 2023 il CubeSat <i>Moonlighter</i> fu lanciato apposta per farsi attaccare in una gara ufficiale (Hack-A-Sat, al DEF CON), vinta da un team italiano. Le difese sono le stesse di qualsiasi sistema: cifrare e autenticare i comandi, chiudere ciò che non serve, cambiare le password.</p>
+      <p class="small">nmap è uno strumento reale per scoprire host e porte aperte. Usalo solo su sistemi tuoi o per cui hai un'autorizzazione scritta.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= MOVIMENTO ================= -->
+<section class="blk" id="moto">
+  <div class="head reveal">
+    <p class="eyebrow">02 · cinematica cosmica</p>
+    <h2>Pensi di essere fermo.<br><em>Non lo sei mai stato.</em></h2>
+    <p>Da quando hai aperto questa pagina hai percorso una distanza enorme. Non te ne sei accorto.</p>
+  </div>
+  <div class="speeds reveal" id="speeds"></div>
+  <div class="stage tall reveal"><canvas id="helixCanvas" class="touch-x"></canvas><div class="stage-tag" id="helixTag">trascina per ruotare</div></div>
+  <div class="panel reveal">
+    <div class="seg" id="helixMode"><button data-m="sun" class="on">Visto dal Sole</button><button data-m="gal">Visto dalla galassia</button></div>
+    <label>Velocità del tempo <output id="helixSpOut"></output><input type="range" id="helixSp" min="0" max="1" step="0.001" value="0.5"></label>
+    <div class="formula" data-tex="\vec v_{tot} = \vec v_{rot} + \vec v_{orb} + \vec v_{gal} + \vec v_{GL}"></div>
+    <details><summary>Le velocità, una per una</summary>
+      <p><b>Rotazione:</b> all'equatore la Terra gira a ~1 670 km/h; a Napoli a circa 1 270 km/h. <b>Orbita:</b> attorno al Sole a 29,8 km/s, 107 000 km/h. <b>Galassia:</b> il Sole gira attorno al centro della Via Lattea a ~230 km/s; un giro dura circa 230 milioni di anni. <b>Rispetto al fondo cosmico:</b> il Sole si muove a ~370 km/s rispetto alla radiazione cosmica di fondo.</p>
+      <p>Visti dalla galassia, i pianeti non girano in cerchio: disegnano eliche, perché il Sole li trascina con sé. (Il piano dei pianeti è inclinato di circa 60° rispetto a quello della galassia.)</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= GALILEO ================= -->
+<section class="blk" id="galileo">
+  <div class="head reveal">
+    <p class="eyebrow">03 · relatività di Galileo</p>
+    <h2>Allora perché<br><em>non lo senti?</em></h2>
+    <p>Nel 1632 Galileo immaginò di chiudersi sotto coperta in una nave. Se la nave va dritta e regolare, niente là sotto ti dice se ti stai muovendo: le gocce cadono dritte, le farfalle volano uguali. Prova.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="shipCanvas"></canvas><div class="stage-tag" id="shipTag">velocità costante</div></div>
+  <div class="panel reveal">
+    <div class="row2"><button class="btn" id="shipThrow">Lancia la palla in alto</button><button class="btn ghost" id="shipView">👁 Vista da fuori</button></div>
+    <label>Velocità della nave <output id="shipVOut"></output><input type="range" id="shipV" min="0" max="1" step="0.01" value="0.6"></label>
+    <div class="row2"><button class="btn ghost hold" id="shipAcc">⏩ Tieni premuto: accelera</button><button class="btn ghost hold" id="shipBrk">⏪ Tieni premuto: frena</button></div>
+    <div class="formula" data-tex="\vec F = m\,\vec a \qquad \vec a = \frac{d\vec v}{dt}"></div>
+    <details><summary>La risposta</summary>
+      <p>Il corpo non sente la velocità: sente le <b>variazioni</b> di velocità, cioè l'accelerazione. A velocità costante tutto ciò che è con te si muove insieme a te e nessun esperimento "chiuso" può dirti quanto vai veloce. La Terra accelera pochissimo (la curva della sua orbita è dolcissima), e la gravità ci tiene incollati: per questo non sentiamo i 107 000 km/h.</p>
+      <p>Einstein partì proprio da qui: le leggi della fisica sono le stesse per tutti gli osservatori che si muovono di moto uniforme.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= MATERIA INQUIETA ================= -->
+<section class="blk" id="inquieta">
+  <div class="head reveal">
+    <p class="eyebrow">04 · fisica statistica · quantistica</p>
+    <h2>Niente è fermo.<br><em>La materia è inquieta.</em></h2>
+    <p>Un telecomando sul divano sembra immobile. Zooma dentro: miliardi di miliardi di atomi stanno vibrando, urtandosi a centinaia di metri al secondo. Usa lo zoom e la temperatura.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="mtCanvas"></canvas><div class="stage-tag" id="mtTag">telecomando</div></div>
+  <div class="panel reveal">
+    <label>Zoom <output id="mtZOut"></output><input type="range" id="mtZ" min="0" max="4" step="0.001" value="0"></label>
+    <label>Temperatura <output id="mtTOut"></output><input type="range" id="mtT" min="0" max="1500" step="1" value="293"></label>
+    <div class="big-read"><b id="mtV">511</b><span>m/s · velocità tipica di una molecola d'aria (N₂)</span></div>
+    <div class="formula" data-tex="v_{rms} = \sqrt{\frac{3 k_B T}{m}} \qquad \langle x^2 \rangle = 2Dt"></div>
+    <details><summary>Allo zero assoluto si ferma tutto?</summary>
+      <p>No. La meccanica quantistica vieta l'immobilità perfetta: se una particella fosse ferma in un punto preciso, conosceremmo insieme posizione e velocità, cosa che il principio di indeterminazione non permette. Anche a 0 K resta un tremolio minimo, l'<b>energia di punto zero</b>.</p>
+      <p>Nel 1905 Einstein spiegò il <b>moto browniano</b> (granelli di polline che tremano nell'acqua) come colpi delle molecole invisibili; nel 1908 Jean Perrin lo verificò, dimostrando che gli atomi esistono davvero.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LENTE ================= -->
+<section class="blk" id="lente">
+  <div class="head reveal">
+    <p class="eyebrow">05 · relatività generale</p>
+    <h2>Piega la luce<br><em>col dito.</em></h2>
+    <p>Trascina il buco nero davanti alle galassie lontane. La sua massa curva lo spazio e la luce che passa vicino viene deviata: le galassie si stirano in archi e, quando sono perfettamente allineate, diventano un <b>anello di Einstein</b>.</p>
+  </div>
+  <div class="stage square reveal"><canvas id="lensCanvas" class="touch"></canvas><div class="stage-tag" id="lensTag">trascina il buco nero</div></div>
+  <div class="panel reveal">
+    <label>Massa della lente <output id="lensMOut"></output><input type="range" id="lensM" min="0.03" max="0.3" step="0.001" value="0.12"></label>
+    <label class="check"><input type="checkbox" id="lensRing" checked> Mostra il raggio di Einstein</label>
+    <div class="formula" data-tex="\vec\beta = \vec\theta - \theta_E^2\,\frac{\vec\theta}{|\vec\theta|^2} \qquad \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_L D_S}}"></div>
+    <details><summary>È roba vera?</summary>
+      <p>Verissima. Nel 1919 Eddington misurò durante un'eclissi che il Sole devia la luce delle stelle esattamente quanto prevedeva Einstein. Oggi i telescopi come Hubble e James Webb vedono archi e anelli attorno ad ammassi di galassie e li usano come lenti naturali per osservare galassie altrimenti troppo lontane.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= VUOTO ================= -->
+<section class="blk" id="vuoto">
+  <div class="head reveal">
+    <p class="eyebrow">06 · teoria quantistica dei campi</p>
+    <h2>Il vuoto<br><em>non è vuoto.</em></h2>
+    <p>Togli tutto: aria, luce, materia. Ciò che resta ribolle. Coppie di particelle virtuali nascono dal nulla e si annullano in un istante. E sul bordo di un buco nero, a volte, una delle due riesce a scappare.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="vacCanvas"></canvas><div class="stage-tag" id="vacTag">vuoto quantistico</div></div>
+  <div class="panel reveal">
+    <div class="seg" id="vacMode"><button data-m="foam" class="on">Schiuma</button><button data-m="casimir">Casimir</button><button data-m="hawking">Hawking</button></div>
+    <div id="vacCas" hidden>
+      <label>Distanza tra le lastre <output id="vacDOut"></output><input type="range" id="vacD" min="0" max="1" step="0.001" value="0.5"></label>
+      <div class="big-read"><b id="vacP">—</b><span>pressione che spinge le lastre una contro l'altra</span></div>
+    </div>
+    <div class="formula" id="vacEq" data-tex="\Delta E\,\Delta t \gtrsim \frac{\hbar}{2}"></div>
+    <details><summary>Come lo sappiamo</summary>
+      <p><b>Effetto Casimir:</b> previsto da Hendrik Casimir nel 1948 e misurato con precisione nel 1997. Due lastre metalliche vicinissime nel vuoto si attraggono: tra di loro "stanno" meno onde del vuoto che fuori, e la pressione esterna vince. A 10 nanometri di distanza la spinta è circa quella dell'atmosfera.</p>
+      <p><b>Radiazione di Hawking:</b> nel 1974 Hawking mostrò che i buchi neri emettono una debolissima radiazione e quindi, lentamente, evaporano. Un buco nero di massa solare è più freddo dell'universo stesso (~60 miliardesimi di grado) e impiegherebbe circa 10⁶⁷ anni a sparire.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= OLTRE ================= -->
+<section class="blk" id="oltre">
+  <div class="head reveal">
+    <p class="eyebrow">07 · cosmologia</p>
+    <h2>Cosa c'è oltre<br><em>il confine?</em></h2>
+    <p>L'universo che vediamo ha un bordo: non perché finisca lì, ma perché la luce da più lontano non ha ancora avuto il tempo di arrivare. Muovi il tempo cosmico e guarda la bolla del visibile crescere. Tocca una galassia per mandarci un raggio di luce.</p>
+  </div>
+  <div class="stage square reveal"><canvas id="cosCanvas" class="touch"></canvas><div class="stage-tag" id="cosTag">—</div></div>
+  <div class="panel reveal">
+    <label>Età dell'universo <output id="cosTOut"></output><input type="range" id="cosT" min="0" max="1" step="0.0005" value="0.62"></label>
+    <div class="readout">
+      <div><small>raggio del visibile</small><b id="cosR">—</b></div>
+      <div><small>orizzonte degli eventi cosmico</small><b id="cosE">—</b></div>
+      <div><small>espansione</small><b id="cosA">—</b></div>
+    </div>
+    <div class="formula" data-tex="H^2=\left(\frac{\dot a}{a}\right)^2 = H_0^2\left(\Omega_m a^{-3}+\Omega_\Lambda\right) \qquad \chi_p=\int_0^t \frac{c\,dt'}{a(t')}"></div>
+    <details><summary>Quindi oltre c'è altro?</summary>
+      <p>Quasi certamente sì: non c'è nessun motivo per cui l'universo finisca esattamente dove finisce la nostra vista. Ma non lo vedremo mai tutto. L'universo osservabile ha un raggio di circa <b>46 miliardi di anni luce</b> (più di 13,8 perché nel frattempo lo spazio si è espanso). E l'espansione sta accelerando: le galassie oltre circa <b>16 miliardi di anni luce</b> hanno già superato un "orizzonte degli eventi cosmico". La luce che emettono oggi non ci raggiungerà mai.</p>
+      <p>In un futuro lontanissimo, chi vivrà nella nostra galassia vedrà solo il buio attorno a sé, e non avrà più prove che esista altro. I numeri qui vengono calcolati dal modello ΛCDM con H₀ = 67,7 km/s/Mpc, Ωₘ = 0,31, Ω_Λ = 0,69 (radiazione trascurata).</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section id="fine">
+  <canvas id="endCanvas"></canvas>
+  <div class="fine-in reveal">
+    <p class="eyebrow">la singolarità</p>
+    <h2 class="huge">Qui finiscono<br><em>le equazioni.</em></h2>
+    <p class="lead">Al centro di un buco nero la relatività generale prevede densità infinita, e smette di funzionare. Serve una teoria che ancora non abbiamo: la gravità quantistica. Forse la scriverai tu.</p>
+    <button class="btn" id="againBtn">↺ Cadi di nuovo</button>
+    <p class="sign">Oblivion0x9 · cybersecurity · astrofisica · aerospazio</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/bhshader.glsl.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/eqbg.js"></script>
+<script src="js/hack.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/galileo.js"></script>
+<script src="js/matter.js"></script>
+<script src="js/lens.js"></script>
+<script src="js/vacuum.js"></script>
+<script src="js/beyond.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
