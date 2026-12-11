@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050a">
+<title>VUOTO — laboratorio dello spaziotempo</title>
+<meta name="description" content="Attraversa un wormhole e gioca con la fisica: razzi, orbite, onde gravitazionali, meccanica quantistica, crittografia, frattali e Fourier.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5.0.18/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+<div id="loader">
+  <div class="ld-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-txt">Apertura del varco <b id="ldPct">0</b>%</div>
+</div>
+
+<header id="top">
+  <a class="brand" href="#hero" data-go="#hero"><span class="brand-ico"></span>VUOTO</a>
+  <button id="gyroBtn" class="pill" hidden>◎ Giroscopio</button>
+</header>
+
+<nav id="dots" aria-label="Sezioni">
+  <a href="#hero" data-l="Il varco"></a>
+  <a href="#razzo" data-l="Razzo"></a>
+  <a href="#orbita" data-l="Orbite"></a>
+  <a href="#fusione" data-l="Onde gravitazionali"></a>
+  <a href="#fenditura" data-l="Doppia fenditura"></a>
+  <a href="#cripto" data-l="Crittografia"></a>
+  <a href="#frattale" data-l="Mandelbrot"></a>
+  <a href="#fourier" data-l="Fourier"></a>
+</nav>
+
+<main>
+
+<!-- ================= INGRESSO ================= -->
+<section id="hero">
+  <div class="hero-stage">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-shade"></div>
+    <div class="h-line first" data-r="0,0.08">
+      <p class="eyebrow">laboratorio dello spaziotempo</p>
+      <h1>VUOTO</h1>
+      <p class="h-sub">Scorri. Lentamente.</p>
+      <div class="mouse"><span></span></div>
+    </div>
+    <div class="h-line" data-r="0.11,0.25"><p>Sembra tutto normale.<br>Un pianeta. Qualche stella.</p></div>
+    <div class="h-line right" data-r="0.28,0.42"><p>Poi qualcosa, laggiù,<br><em>piega la luce</em>.</p></div>
+    <div class="h-line center" data-r="0.47,0.58"><p class="big">Sei dentro.</p></div>
+    <div class="h-line" data-r="0.64,0.76"><p>Qui non c'è un sopra.<br>Non c'è un sotto.</p></div>
+    <div class="h-line right" data-r="0.78,0.89"><p>Più ti allontani,<br><em>più tutto si avvicina</em>.</p></div>
+    <div class="h-line center" data-r="0.92,1.01"><p class="big">Benvenuto nel vuoto.</p><p>Adesso, gioca con le sue leggi.</p></div>
+    <div class="hud">
+      <div><span>DISTANZA DAL VARCO</span><b id="hudD">—</b></div>
+      <div><span>DIMENSIONI</span><b id="hudN">3</b></div>
+      <div><span>SEGNALE</span><b id="hudS">stabile</b></div>
+      <i class="hud-bar"><u id="hudBar"></u></i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 RAZZO ================= -->
+<section class="lab" id="razzo">
+  <div class="lab-head reveal">
+    <p class="num">01 · ingegneria aerospaziale</p>
+    <h2>Lancia un razzo.</h2>
+    <p>Scegli il motore, quanto carburante e quanti stadi. L'equazione di Ciolkovskij decide se arrivi in orbita, sulla Luna o se ricadi giù.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="rkCanvas"></canvas>
+    <div class="stage-tag" id="rkTag">pronto al lancio</div>
+  </div>
+  <div class="panel reveal">
+    <div class="seg" id="rkEngine">
+      <button data-ve="2800" class="on">Cherosene</button>
+      <button data-ve="3300">Metano</button>
+      <button data-ve="4400">Idrogeno</button>
+    </div>
+    <label>Carburante per stadio <output id="rkFOut"></output><input type="range" id="rkF" min="0.6" max="0.95" step="0.005" value="0.88"></label>
+    <div class="seg" id="rkStages">
+      <button data-n="1">1 stadio</button><button data-n="2" class="on">2 stadi</button><button data-n="3">3 stadi</button>
+    </div>
+    <div class="meter"><div class="meter-fill" id="rkFill"></div>
+      <span style="left:0%">0</span><span class="mk" style="left:58.75%">orbita<br>9,4</span><span class="mk" style="left:78.1%">Luna<br>12,5</span><span class="mk low" style="left:81.25%">Marte<br>13,0</span>
+    </div>
+    <div class="big-read"><b id="rkDv">0</b><span>km/s di Δv</span></div>
+    <button class="btn wide" id="rkGo">🚀 Lancia</button>
+    <div class="formula" data-tex="\Delta v = v_e \ln\frac{m_0}{m_f}"></div>
+    <details><summary>Perché servono più stadi?</summary>
+      <p>Il logaritmo è crudele: raddoppiare il carburante non raddoppia la velocità. A un certo punto stai solo trasportando serbatoi vuoti. Con più stadi butti via il peso morto lungo la strada e ogni stadio riparte più leggero. Per questo il Saturn V aveva 3 stadi e oggi i razzi ne hanno almeno 2.</p>
+      <p class="small">Valori indicativi del "budget di Δv" dalla superficie, perdite per gravità e attrito comprese: orbita bassa ~9,4 km/s; in viaggio verso la Luna ~12,5; verso Marte ~13,0 (stime arrotondate). Le velocità di scarico sono tipiche dei motori a cherosene, metano e idrogeno nel vuoto.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 02 ORBITA ================= -->
+<section class="lab" id="orbita">
+  <div class="lab-head reveal">
+    <p class="num">02 · meccanica celeste</p>
+    <h2>Metti un satellite in orbita.</h2>
+    <p><b>Trascina all'indietro dal satellite e lascia</b>, come una fionda. Troppo piano e cade. Troppo forte e scappa per sempre. Esattamente in mezzo, gira per l'eternità.</p>
+  </div>
+  <div class="stage square reveal"><canvas id="obCanvas" class="touch"></canvas>
+    <div class="stage-tag" id="obTag">trascina dal satellite</div>
+  </div>
+  <div class="panel reveal">
+    <div class="readout">
+      <div><small>velocità</small><b id="obV">—</b></div>
+      <div><small>eccentricità</small><b id="obE">—</b></div>
+      <div><small>periodo</small><b id="obT">—</b></div>
+    </div>
+    <div class="chips">
+      <button class="chip" data-v="0.75">Cade (6 km/s)</button>
+      <button class="chip" data-v="1">Circolare (7,9)</button>
+      <button class="chip" data-v="1.2">Ellittica (9,5)</button>
+      <button class="chip" data-v="1.414">Fuga (11,2)</button>
+      <button class="chip ghost" id="obClear">Pulisci</button>
+    </div>
+    <label class="check"><input type="checkbox" id="obArea" checked> Mostra la seconda legge di Keplero (aree uguali in tempi uguali)</label>
+    <div class="formula" data-tex="v_{circ}=\sqrt{\frac{GM}{r}} \qquad v_{fuga}=\sqrt{\frac{2GM}{r}} \qquad T^2 \propto a^3"></div>
+    <details><summary>Il cannone di Newton</summary>
+      <p>Newton immaginò un cannone in cima a una montagna altissima. Più forte spari, più lontano cade la palla, finché la Terra curva "sotto" di lei alla stessa velocità con cui cade: è in orbita. Un'orbita non è assenza di gravità, è una caduta che non finisce mai.</p>
+      <p>Gli spicchi colorati hanno sempre la stessa area: vicino alla Terra il satellite corre, lontano rallenta. È la seconda legge di Keplero, conseguenza della conservazione del momento angolare.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 03 FUSIONE ================= -->
+<section class="lab" id="fusione">
+  <div class="lab-head reveal">
+    <p class="num">03 · onde gravitazionali</p>
+    <h2>Fai scontrare due buchi neri.</h2>
+    <p>Il 14 settembre 2015 LIGO "sentì" per la prima volta lo spaziotempo vibrare: due buchi neri da 36 e 29 masse solari si fusero a più di un miliardo di anni luce. In una frazione di secondo l'equivalente di 3 Soli diventò pura onda gravitazionale.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="gwCanvas"></canvas>
+    <div class="stage-tag" id="gwTag">pronto</div>
+  </div>
+  <div class="panel reveal">
+    <label>Massa totale <output id="gwMOut"></output><input type="range" id="gwM" min="10" max="120" step="1" value="65"></label>
+    <div class="row2">
+      <button class="btn" id="gwGo">▶ Avvia la fusione</button>
+      <button class="btn ghost" id="gwSound">🔊 Ascolta il "chirp"</button>
+    </div>
+    <p class="small">Il suono è il segnale reso udibile: frequenze moltiplicate per 4 e tempo rallentato, perché il vero chirp dura una frazione di secondo e sta quasi sotto la soglia degli altoparlanti del telefono.</p>
+    <div class="formula" data-tex="f(t) \propto (t_c - t)^{-3/8} \qquad h \propto f^{2/3}"></div>
+    <details><summary>Cosa stai vedendo</summary>
+      <p>Due masse che orbitano emettono onde gravitazionali e perdono energia: si avvicinano, girano più veloci, emettono ancora di più. È una spirale che accelera fino allo scontro. Il segnale sale di frequenza e di volume: il famoso <i>chirp</i>, il "cinguettio". Dopo la fusione il nuovo buco nero vibra e si calma (<i>ringdown</i>).</p>
+      <p>Masse più grandi → chirp più grave e più corto. Le onde stirano e comprimono lo spazio di una frazione minuscola: LIGO misura variazioni di lunghezza di circa un millesimo del diametro di un protone.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 04 FENDITURA ================= -->
+<section class="lab" id="fenditura">
+  <div class="lab-head reveal">
+    <p class="num">04 · meccanica quantistica</p>
+    <h2>Spara elettroni contro due fessure.</h2>
+    <p>Uno alla volta. Ognuno lascia un solo puntino. Eppure, puntino dopo puntino, compaiono delle strisce: ogni particella "è passata" da entrambe le fessure e ha interferito con se stessa. Ora prova a guardare da quale passa.</p>
+  </div>
+  <div class="stage tall reveal"><canvas id="dsCanvas"></canvas>
+    <div class="stage-tag" id="dsTag">0 particelle</div>
+  </div>
+  <div class="panel reveal">
+    <div class="row2">
+      <button class="btn" id="dsOne">Spara 1</button>
+      <button class="btn ghost" id="dsBurst">Raffica ▶</button>
+    </div>
+    <label class="check big"><input type="checkbox" id="dsObs"> 👁 Osserva da quale fessura passa</label>
+    <label>Distanza tra le fessure <output id="dsDOut"></output><input type="range" id="dsD" min="2" max="8" step="0.1" value="4"></label>
+    <label>Lunghezza d'onda <output id="dsLOut"></output><input type="range" id="dsL" min="0.6" max="1.6" step="0.01" value="1"></label>
+    <button class="chip ghost" id="dsClear">Pulisci lo schermo</button>
+    <div class="formula" data-tex="I(y) \propto \cos^2\!\left(\frac{\pi d\, y}{\lambda L}\right)\,\mathrm{sinc}^2\!\left(\frac{\pi a\, y}{\lambda L}\right)"></div>
+    <details><summary>Perché guardare cambia tutto?</summary>
+      <p>Finché nessuno sa da quale fessura passa, la particella è descritta da un'onda di probabilità che attraversa entrambe e interferisce. Se la misuri, l'informazione "quale fessura" distrugge l'interferenza: le strisce spariscono e restano due bande. Non è un difetto dello strumento: è come funziona la natura. Feynman lo chiamava "l'unico mistero" della meccanica quantistica.</p>
+      <p>È lo stesso principio della crittografia quantistica: se qualcuno spia, disturba il sistema e si fa scoprire.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 05 CRITTOGRAFIA ================= -->
+<section class="lab" id="cripto">
+  <div class="lab-head reveal">
+    <p class="num">05 · crittografia</p>
+    <h2>Cifra un messaggio con RSA.</h2>
+    <p>La stessa matematica che protegge banche, chat e satelliti, con numeri abbastanza piccoli da vederli lavorare. Scegli due numeri primi: il resto lo calcola il sito, passo per passo.</p>
+  </div>
+  <div class="panel wide reveal">
+    <div class="rsa-grid">
+      <label>Primo p <select id="rsaP"></select></label>
+      <label>Primo q <select id="rsaQ"></select></label>
+    </div>
+    <div class="steps" id="rsaSteps"></div>
+    <label>Il tuo messaggio <input type="text" id="rsaMsg" maxlength="24" value="CIAO SPAZIO" autocomplete="off" spellcheck="false"></label>
+    <div class="cipher">
+      <div><small>messaggio → numeri</small><code id="rsaM"></code></div>
+      <div><small>cifrato con la chiave pubblica (e, n)</small><code id="rsaC" class="hot"></code></div>
+      <div><small>decifrato con la chiave privata (d, n)</small><code id="rsaD" class="ok"></code></div>
+    </div>
+    <button class="btn" id="rsaBreak">🔓 Prova a romperla (fattorizza n)</button>
+    <p class="small" id="rsaBreakOut"></p>
+    <div class="formula" data-tex="c \equiv m^e \pmod n \qquad m \equiv c^d \pmod n \qquad e\,d \equiv 1 \pmod{\varphi(n)}"></div>
+  </div>
+
+  <div class="lab-head reveal" style="margin-top:56px">
+    <h2 class="h3">Effetto valanga.</h2>
+    <p>Un buon algoritmo di hash (qui SHA-256, lo stesso di Bitcoin e dei certificati HTTPS) trasforma qualsiasi testo in 256 bit. Cambia <b>una sola lettera</b> e guarda: circa metà dei bit si ribalta.</p>
+  </div>
+  <div class="panel wide reveal">
+    <label>Testo A <input type="text" id="hA" value="Oblivion0x9" autocomplete="off" spellcheck="false"></label>
+    <label>Testo B <input type="text" id="hB" value="Oblivion0x8" autocomplete="off" spellcheck="false"></label>
+    <div class="bits" id="hBits"></div>
+    <div class="big-read"><b id="hPct">—</b><span>dei bit è cambiato</span></div>
+    <code class="hash" id="hHA"></code>
+    <code class="hash" id="hHB"></code>
+  </div>
+</section>
+
+<!-- ================= 06 MANDELBROT ================= -->
+<section class="lab" id="frattale">
+  <div class="lab-head reveal">
+    <p class="num">06 · matematica</p>
+    <h2>Zoom infinito.</h2>
+    <p>Una regola di una riga, ripetuta all'infinito, crea un universo di complessità senza fine. <b>Trascina</b> per muoverti, <b>pizzica</b> o <b>tocca due volte</b> per zoomare.</p>
+  </div>
+  <div class="stage square reveal"><canvas id="mbCanvas" class="touch"></canvas>
+    <div class="stage-tag" id="mbTag">×1</div>
+  </div>
+  <div class="panel reveal">
+    <div class="chips">
+      <button class="chip" data-mb="-0.7436447860,0.1318252536">Valle dei cavallucci marini</button>
+      <button class="chip" data-mb="-1.7499,0.0">Mini-Mandelbrot</button>
+      <button class="chip" data-mb="0.2850,0.0100">Spirale</button>
+      <button class="chip ghost" id="mbReset">Reset</button>
+    </div>
+    <button class="btn wide" id="mbDive">⤵ Tuffati (zoom automatico)</button>
+    <div class="formula" data-tex="z_{n+1} = z_n^2 + c \qquad z_0 = 0"></div>
+    <details><summary>Cos'è un frattale</summary>
+      <p>Per ogni punto <i>c</i> del piano complesso si ripete z → z² + c. Se z resta limitato il punto appartiene all'insieme (nero); i colori dicono quanto velocemente "scappa". Il bordo ha dimensione frattale 2 ed è infinitamente dettagliato: zoomando trovi copie in miniatura dell'insieme intero.</p>
+      <p class="small">Il tuo telefono calcola milioni di punti a ogni fotogramma con la scheda grafica. Oltre circa 100 000× i numeri a virgola mobile finiscono la precisione e l'immagine si sgrana.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 07 FOURIER ================= -->
+<section class="lab" id="fourier">
+  <div class="lab-head reveal">
+    <p class="num">07 · analisi dei segnali</p>
+    <h2>Disegna. I cerchi copiano.</h2>
+    <p><b>Disegna qualcosa col dito</b> nel riquadro. Fourier dimostrò che qualsiasi forma si può costruire sommando cerchi che girano. Guarda centinaia di cerchi, uno sull'altro, ridisegnare esattamente la tua linea.</p>
+  </div>
+  <div class="stage square reveal"><canvas id="frCanvas" class="touch"></canvas>
+    <div class="stage-tag" id="frTag">disegna qui</div>
+  </div>
+  <div class="panel reveal">
+    <label>Numero di cerchi <output id="frNOut"></output><input type="range" id="frN" min="1" max="200" step="1" value="200"></label>
+    <div class="chips">
+      <button class="chip" data-shape="heart">♥ Cuore</button>
+      <button class="chip" data-shape="pi">π</button>
+      <button class="chip" data-shape="star">★ Stella</button>
+      <button class="chip" data-shape="sat">Satellite</button>
+    </div>
+    <div class="formula" data-tex="z(t) = \sum_{k=-N}^{N} c_k\, e^{2\pi i k t} \qquad c_k = \int_0^1 z(t)\,e^{-2\pi i k t}\,dt"></div>
+    <details><summary>A cosa serve, davvero</summary>
+      <p>Con pochi cerchi ottieni solo la forma grossolana; aggiungendone, compaiono i dettagli. È lo stesso principio di JPEG e MP3 (che buttano via le componenti che non noti), del Wi-Fi e delle radio, e di come gli analisti di sicurezza trovano un segnale nascosto nel rumore.</p>
+    </details>
+  </div>
+</section>
+
+<section id="fine">
+  <div class="fine-in reveal">
+    <p class="num">fine del primo varco</p>
+    <h2>Il vuoto non è vuoto.<br><em>È pieno di leggi.</em></h2>
+    <button class="btn" id="backTop">⤴ Torna attraverso il wormhole</button>
+    <p class="sign">Oblivion0x9 · cybersecurity · astrofisica · aerospazio</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/rocket.js"></script>
+<script src="js/orbit.js"></script>
+<script src="js/merger.js"></script>
+<script src="js/slits.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/mandel.js"></script>
+<script src="js/fourier.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
