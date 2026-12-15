@@ -26,6 +26,7 @@
     <a href="#darkmatter" data-go="#darkmatter">materia oscura</a>
     <a href="#antimatter" data-go="#antimatter">antimateria</a>
     <a href="#cern" data-go="#cern">CERN</a>
+    <a href="#espansione" data-go="#espansione">espansione</a>
     <a href="#progetti" data-go="#progetti">progetti</a>
     <a href="#quantum" data-go="#quantum">lab</a>
   </nav>
@@ -125,10 +126,34 @@
   </div>
 </section>
 
-<!-- 4 · PROGETTI -->
+<div class="ribbon" data-dir="-1"><span data-tex="v = H_0\,d"></span><span data-tex="a(t)\,\chi"></span><span data-tex="1+z=\dfrac{a_{oggi}}{a_{allora}}"></span><span data-tex="D\approx 46\;\mathrm{Gly}"></span><span data-tex="t_0\approx 13{,}8\;\mathrm{Gyr}"></span></div>
+
+<!-- 4 · ESPANSIONE / ELASTICO -->
+<section id="espansione" class="sec" data-dot="L'elastico">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 · l’espansione dello spazio</p>
+    <h2 class="h reveal">L’UNIVERSO È UN <span class="cy">ELASTICO</span></h2>
+    <div class="prose reveal">
+      <p>Immagina le galassie come puntini disegnati su un elastico, tutti a un centimetro l’uno dall’altro. Tira l’elastico: ogni puntino si allontana dal tuo. Ma quello vicino si sposta di poco, quello doppiamente lontano del doppio, quello tre volte più lontano del triplo. <b>Più una galassia è lontana, più in fretta si allontana</b> — ed è esattamente ciò che vediamo nel cielo (la legge di Hubble).</p>
+      <p>Non è che le galassie corrano <em>dentro</em> lo spazio: è lo <b>spazio stesso</b> che si dilata, e le porta con sé. Non c’è un centro: da qualsiasi puntino guardi, vedi tutti gli altri scappare via allo stesso modo. Tu non ti senti muovere, eppure tutto si allontana.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="stage wide"><canvas id="expCanvas" class="touch"></canvas><span class="tag" id="expTag">tira l’elastico</span></div>
+      <div class="panel">
+        <label class="ctl">tira l’elastico <output id="expAOut">×1,0</output><input type="range" id="expA" min="1" max="2.6" step="0.01" value="1"></label>
+        <div class="row"><button class="btn" id="expPhoton">▶ manda un fotone</button><button class="btn ghost" id="expReset">↺</button></div>
+        <div class="readout"><div><span>distanza fra i puntini</span><b id="expGap">1,0 cm</b></div><div><span>il più lontano va a</span><b id="expVfar">—</b></div><div><span>centro</span><b>nessuno</b></div></div>
+        <p class="mono-out" id="expOut">Tira l’elastico e guarda le frecce: il puntino lontano si sposta molto di più di quello vicino. Poi manda un fotone dalla galassia più lontana.</p>
+      </div>
+    </div>
+    <div class="fact reveal"><span>il paradosso risolto</span><p>L’universo ha <b>13,8 miliardi di anni</b>, eppure vediamo galassie che oggi distano quasi <b>46 miliardi di anni luce</b>. Non è una contraddizione: mentre la loro luce viaggiava verso di noi, lo spazio in mezzo <b>si è dilatato</b>, allontanando la sorgente. La luce è partita quando la galassia era vicina, e nel frattempo l’elastico si è teso. Ecco perché l’universo <em>osservabile</em> è molto più grande della distanza che la luce potrebbe percorrere in 13,8 miliardi di anni.</p></div>
+  </div>
+</section>
+
+<!-- 5 · PROGETTI -->
 <section id="chi" class="sec" data-dot="Chi sono">
   <div class="wrap center">
-    <p class="eyebrow reveal">04 · chi c’è dietro</p>
+    <p class="eyebrow reveal">05 · chi c’è dietro</p>
     <h2 class="h reveal">OBLIVION<span class="vio">0x9</span></h2>
     <p class="lead narrow reveal">Sono <b>Vincenzo Cotugno</b>, studente di Cybersecurity all’Università Parthenope di Napoli. Mi muovo tra due passioni: la sicurezza informatica e lo spazio. Questo è un posto dove le due si incontrano.</p>
     <div class="stato reveal" id="statoBox"><span class="pulse"><i></i></span><div><b id="statoTxt">—</b><small id="statoNota"></small></div></div>
@@ -137,7 +162,7 @@
 
 <section id="progetti" class="sec" data-dot="Progetti">
   <div class="wrap">
-    <p class="eyebrow reveal">05 · progetti</p>
+    <p class="eyebrow reveal">06 · progetti</p>
     <h2 class="h reveal">COSE CHE HO <span class="vio">COSTRUITO</span></h2>
     <div class="projects" id="projects"></div>
   </div>
@@ -146,7 +171,7 @@
 <!-- 5 · LABORATORI -->
 <section id="scale" class="sec" data-dot="Scala dell'universo">
   <div class="wrap">
-    <p class="eyebrow reveal">06 · laboratorio · scala dell’universo</p>
+    <p class="eyebrow reveal">07 · laboratorio · scala dell’universo</p>
     <h2 class="h reveal">DAL <span class="vio">QUARK</span> ALL’<span class="cy">UNIVERSO</span></h2>
     <p class="lead reveal">Tra la cosa più piccola e la più grande ci sono più di 60 zeri. Per abbracciarle tutte serve una <b>scala logaritmica</b>: ogni passo moltiplica per dieci. Trascina e attraversa le potenze di dieci.</p>
     <div class="lab solo reveal">
@@ -162,7 +187,7 @@
 
 <section id="trig" class="sec" data-dot="Seno e coseno">
   <div class="wrap">
-    <p class="eyebrow reveal">07 · laboratorio · seno e coseno</p>
+    <p class="eyebrow reveal">08 · laboratorio · seno e coseno</p>
     <h2 class="h reveal">UN PUNTO CHE <span class="cy">GIRA</span></h2>
     <p class="lead reveal">Seno e coseno non sono formule da memorizzare: sono l’altezza e l’ombra di un punto che gira su un cerchio. Da lì nascono le onde, le orbite, i segnali. Trascina il punto o lascialo girare.</p>
     <div class="lab solo reveal">
@@ -177,7 +202,7 @@
 
 <section id="quantum" class="sec" data-dot="Quantistica">
   <div class="wrap">
-    <p class="eyebrow reveal">08 · laboratorio · quantistica</p>
+    <p class="eyebrow reveal">09 · laboratorio · quantistica</p>
     <h2 class="h reveal">GIOCA COI <span class="vio">QUBIT</span></h2>
     <p class="lead reveal">La stessa matematica che un giorno romperà la crittografia di oggi. Due esperimenti veri, calcolati nel browser.</p>
 
@@ -236,6 +261,7 @@
 <script src="js/darkmatter.js"></script>
 <script src="js/antimatter.js"></script>
 <script src="js/cern.js"></script>
+<script src="js/expansion.js"></script>
 <script src="js/scales.js"></script>
 <script src="js/trig.js"></script>
 <script src="js/bloch.js"></script>
