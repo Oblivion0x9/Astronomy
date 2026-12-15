@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>MIRAGGIO · ciò che l'universo nasconde</title>
+<meta name="description" content="MIRAGGIO: attraversa una lente gravitazionale ed esci dall'altra parte, tra materia oscura, antimateria, le collisioni del CERN e laboratori interattivi di fisica e matematica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239a6cff' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23000' stroke='%236cc0ff' stroke-width='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="eqBg" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Sezioni"></nav>
+
+<header class="nav" id="nav">
+  <a href="#darkmatter" class="brand" data-go="#darkmatter">◍ MIRAGGIO</a>
+  <nav class="nav-links">
+    <a href="#darkmatter" data-go="#darkmatter">materia oscura</a>
+    <a href="#antimatter" data-go="#antimatter">antimateria</a>
+    <a href="#cern" data-go="#cern">CERN</a>
+    <a href="#progetti" data-go="#progetti">progetti</a>
+    <a href="#quantum" data-go="#quantum">lab</a>
+  </nav>
+  <span class="nav-stato" id="navStato"><i></i><b></b></span>
+</header>
+
+<main>
+
+<!-- 0 · WORMHOLE -->
+<section id="hero" data-dot="MIRAGGIO">
+  <div class="hero-stage">
+    <canvas id="wormCanvas"></canvas>
+    <div class="hero-copy" id="heroCopy">
+      <h1 class="hero-t">MIRAGGIO</h1>
+    </div>
+    <div class="hero-say" id="heroSay"></div>
+    <div class="scroll-cue" id="cue"><i></i></div>
+  </div>
+</section>
+
+<div class="ribbon"><span data-tex="\hat\alpha=\dfrac{4GM}{c^2 b}"></span><span data-tex="v(r)=\sqrt{\dfrac{GM(r)}{r}}"></span><span data-tex="E=2mc^2"></span><span data-tex="\Omega_m=0.31"></span><span data-tex="(i\gamma^\mu\partial_\mu-m)\psi=0"></span></div>
+
+<!-- 1 · MATERIA OSCURA -->
+<section id="darkmatter" class="sec" data-dot="Materia oscura">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 · materia oscura</p>
+    <h2 class="h reveal">LA MASSA CHE <span class="vio">NON SI VEDE</span></h2>
+    <div class="prose reveal">
+      <p>Negli anni ’70 Vera Rubin misura la velocità con cui le stelle girano attorno al centro delle galassie. Secondo la gravità di Newton, lontano dal centro — dove quasi non c’è più materia luminosa — le stelle dovrebbero rallentare, come i pianeti lontani dal Sole. Invece <b>vanno tutte alla stessa velocità</b>, fino ai bordi.</p>
+      <p>L’unica spiegazione: c’è molta più massa di quella che brilla, distribuita in un enorme <b>alone invisibile</b>. Non emette luce, non la assorbe. La chiamiamo <b>materia oscura</b>, e non sappiamo ancora di cosa sia fatta. Sappiamo solo che c’è, perché la vediamo <em>piegare la luce</em> e tenere insieme le galassie.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="dmCanvas" class="touch"></canvas><span class="tag" id="dmTag">—</span></div>
+      <div class="panel">
+        <label class="ctl">materia oscura nell’alone <output id="dmHaloOut">media</output><input type="range" id="dmHalo" min="0" max="2" step="0.02" value="1"></label>
+        <button class="btn ghost on" id="dmHaloToggle">◉ alone visibile</button>
+        <div class="readout"><div><span>curva osservata</span><b id="dmObs">piatta</b></div><div><span>curva attesa</span><b id="dmExp">in calo</b></div><div><span>materia che brilla</span><b id="dmVisible">17%</b></div></div>
+        <p class="pl">Porta a zero la materia oscura: la curva viola crolla come quella attesa (rossa tratteggiata). Rialzala e torna piatta, come nelle galassie reali.</p>
+      </div>
+    </div>
+    <div class="split reveal">
+      <div class="side">
+        <h3>Di cosa è fatto l’universo</h3>
+        <p>I dati del satellite Planck (2018) danno una ricetta sorprendente: tutto ciò che vediamo — stelle, pianeti, gas, noi — è una minoranza.</p>
+      </div>
+      <div class="pie-wrap"><canvas id="dmPie"></canvas>
+        <ul class="pie-leg"><li><i style="--c:#6cc0ff"></i>materia normale · 4,9%</li><li><i style="--c:#9a6cff"></i>materia oscura · 26,8%</li><li><i style="--c:#ff9a5a"></i>energia oscura · 68,3%</li></ul>
+      </div>
+    </div>
+    <div class="fact reveal"><span>la prova</span><p>Nel <b>Bullet Cluster</b>, due ammassi di galassie si sono attraversati. Il gas caldo (che brilla ai raggi X) è rimasto indietro, ma la massa — misurata dalla lente gravitazionale — è passata oltre con le galassie. La materia oscura c’è, ed è separata da quella normale.</p></div>
+  </div>
+</section>
+
+<div class="ribbon" data-dir="-1"><span data-tex="e^+ + e^- \to 2\gamma"></span><span data-tex="E=2mc^2"></span><span data-tex="511\,\mathrm{keV}"></span><span data-tex="\dfrac{n_B-n_{\bar B}}{n_\gamma}\sim10^{-9}"></span><span data-tex="(i\gamma^\mu\partial_\mu-m)\psi=0"></span></div>
+
+<!-- 2 · ANTIMATERIA -->
+<section id="antimatter" class="sec" data-dot="Antimateria">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 · antimateria</p>
+    <h2 class="h reveal">IL <span class="atk">GEMELLO OPPOSTO</span> DELLA MATERIA</h2>
+    <div class="prose reveal">
+      <p>Nel 1928 Paul Dirac mette insieme relatività e quantistica e la sua equazione ha due soluzioni: una per l’elettrone, una per una particella identica ma di <b>carica opposta</b>. Quattro anni dopo quella particella — il <b>positrone</b> — viene trovata davvero. Ogni particella ha la sua antiparticella.</p>
+      <p>Quando materia e antimateria si incontrano, <b>si annichilano</b>: spariscono entrambe e diventano pura energia, due lampi di luce. Vale anche al contrario: da abbastanza energia nasce una coppia (E = 2mc²). Il CERN produce e intrappola antimateria (anti-idrogeno, esperimento ALPHA) per studiarla.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="amCanvas" class="touch"></canvas><span class="tag" id="amTag">tocca per creare una coppia</span></div>
+      <div class="panel">
+        <div class="row"><button class="btn" id="amPair">Crea una coppia</button><button class="btn" id="amBang">Big Bang</button><button class="btn ghost" id="amReset">↺</button></div>
+        <div class="readout"><div><span>materia (e⁻)</span><b id="amM">0</b></div><div><span>antimateria (e⁺)</span><b id="amA">0</b></div><div><span>fotoni (γ)</span><b id="amG">0</b></div></div>
+        <p class="mono-out" id="amOut">Tocca lo spazio per far nascere una coppia elettrone-positrone. Quando si toccano, spariscono in due fotoni.</p>
+      </div>
+    </div>
+    <div class="fact reveal atkfact"><span>il mistero</span><p>Nel Big Bang materia e antimateria avrebbero dovuto nascere in pari quantità e annichilarsi tutte, lasciando solo luce. Invece c’era un <b>minuscolo squilibrio</b>: circa una particella di materia in più ogni miliardo. Quell’avanzo è l’intero universo che vedi. <b>Perché quello squilibrio esista è ancora una domanda aperta.</b></p></div>
+  </div>
+</section>
+
+<div class="ribbon"><span data-tex="E=mc^2"></span><span data-tex="r=\dfrac{p}{qB}"></span><span data-tex="\sqrt{s}=13\,\mathrm{TeV}"></span><span data-tex="H\to\gamma\gamma"></span><span data-tex="pp\to X"></span></div>
+
+<!-- 3 · CERN -->
+<section id="cern" class="sec" data-dot="CERN">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 · al CERN</p>
+    <h2 class="h reveal">SCONTRARE PROTONI PER <span class="cy">VEDERE DENTRO</span></h2>
+    <div class="prose reveal">
+      <p>Al CERN, vicino a Ginevra, l’<b>LHC</b> è un anello di 27 km dove due fasci di protoni corrono quasi alla velocità della luce in versi opposti e si scontrano. Nell’urto l’energia si trasforma in decine di particelle nuove (E = mc² al contrario).</p>
+      <p>Attorno al punto d’urto, enormi rivelatori registrano le tracce. Un campo magnetico fa <b>curvare</b> le particelle cariche: il verso della curva ne rivela la carica, il raggio la quantità di moto. Le particelle nuove vivono troppo poco per essere viste: si riconoscono dai frammenti in cui decadono. Così, nel 2012, è stato trovato il bosone di Higgs.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="stage wide"><canvas id="cernCanvas" class="touch"></canvas><span class="tag" id="cernTag">premi «collidi»</span></div>
+      <div class="panel">
+        <label class="ctl">energia dell’urto <output id="cernEOut">13,0 TeV</output><input type="range" id="cernE" min="1" max="13" step="0.5" value="13"></label>
+        <div class="row"><button class="btn" id="cernGo">⊙ collidi</button></div>
+        <div class="readout"><div><span>tracce</span><b id="cernN">0</b></div><div><span>evento</span><b id="cernEv">—</b></div><div><span>campo</span><b>curva le cariche</b></div></div>
+        <p class="mono-out" id="cernOut">Alza l’energia e collidi più volte: ogni tanto compare un evento raro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PROGETTI -->
+<section id="chi" class="sec" data-dot="Chi sono">
+  <div class="wrap center">
+    <p class="eyebrow reveal">04 · chi c’è dietro</p>
+    <h2 class="h reveal">OBLIVION<span class="vio">0x9</span></h2>
+    <p class="lead narrow reveal">Sono <b>Vincenzo Cotugno</b>, studente di Cybersecurity all’Università Parthenope di Napoli. Mi muovo tra due passioni: la sicurezza informatica e lo spazio. Questo è un posto dove le due si incontrano.</p>
+    <div class="stato reveal" id="statoBox"><span class="pulse"><i></i></span><div><b id="statoTxt">—</b><small id="statoNota"></small></div></div>
+  </div>
+</section>
+
+<section id="progetti" class="sec" data-dot="Progetti">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 · progetti</p>
+    <h2 class="h reveal">COSE CHE HO <span class="vio">COSTRUITO</span></h2>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<!-- 5 · LABORATORI -->
+<section id="scale" class="sec" data-dot="Scala dell'universo">
+  <div class="wrap">
+    <p class="eyebrow reveal">06 · laboratorio · scala dell’universo</p>
+    <h2 class="h reveal">DAL <span class="vio">QUARK</span> ALL’<span class="cy">UNIVERSO</span></h2>
+    <p class="lead reveal">Tra la cosa più piccola e la più grande ci sono più di 60 zeri. Per abbracciarle tutte serve una <b>scala logaritmica</b>: ogni passo moltiplica per dieci. Trascina e attraversa le potenze di dieci.</p>
+    <div class="lab solo reveal">
+      <div class="stage wide"><canvas id="scCanvas" class="touch"></canvas></div>
+      <div class="panel row2">
+        <div class="bignum"><b id="scMeters">10⁰ m</b><span id="scName">Essere umano</span></div>
+        <label class="ctl">scala <input type="range" id="scExp" min="-35" max="27" step="0.1" value="0"></label>
+        <p class="pl" id="scTag">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trig" class="sec" data-dot="Seno e coseno">
+  <div class="wrap">
+    <p class="eyebrow reveal">07 · laboratorio · seno e coseno</p>
+    <h2 class="h reveal">UN PUNTO CHE <span class="cy">GIRA</span></h2>
+    <p class="lead reveal">Seno e coseno non sono formule da memorizzare: sono l’altezza e l’ombra di un punto che gira su un cerchio. Da lì nascono le onde, le orbite, i segnali. Trascina il punto o lascialo girare.</p>
+    <div class="lab solo reveal">
+      <div class="stage wide"><canvas id="trigCanvas" class="touch"></canvas><span class="tag" id="trigTag">—</span></div>
+      <div class="panel row2">
+        <div class="readout"><div><span>angolo</span><b id="trigAng">—</b></div><div><span>sin θ</span><b id="trigSin" style="color:#ff5a6e">—</b></div><div><span>cos θ</span><b id="trigCos" style="color:#6cc0ff">—</b></div></div>
+        <button class="btn ghost on" id="trigPlay">❚❚ pausa</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quantum" class="sec" data-dot="Quantistica">
+  <div class="wrap">
+    <p class="eyebrow reveal">08 · laboratorio · quantistica</p>
+    <h2 class="h reveal">GIOCA COI <span class="vio">QUBIT</span></h2>
+    <p class="lead reveal">La stessa matematica che un giorno romperà la crittografia di oggi. Due esperimenti veri, calcolati nel browser.</p>
+
+    <article class="labx" id="labBloch">
+      <div class="lab-head reveal"><span class="num">Q1</span><div><h3>Il qubit</h3><p>Un bit vale 0 o 1. Un qubit è un punto su una sfera: finché non lo misuri è una <em>sovrapposizione</em>. Applica le porte quantistiche e guarda dove va lo stato. Trascina per ruotare la sfera.</p></div></div>
+      <div class="lab">
+        <div class="stage reveal"><canvas id="blochCanvas"></canvas><span class="tag" id="blochTag">|0⟩</span></div>
+        <div class="panel reveal">
+          <div class="gates" id="gates"><button data-g="H">H</button><button data-g="X">X</button><button data-g="Y">Y</button><button data-g="Z">Z</button><button data-g="S">S</button><button data-g="T">T</button></div>
+          <div class="eq" id="blochEq"></div>
+          <div class="probs"><div><span>P(0)</span><i><b id="p0bar"></b></i><em id="p0">100%</em></div><div><span>P(1)</span><i><b id="p1bar"></b></i><em id="p1">0%</em></div></div>
+          <div class="row"><button class="btn" id="blochMeasure">Misura ×100</button><button class="btn ghost" id="blochReset">↺ |0⟩</button></div>
+          <p class="mono-out" id="blochOut">Prova: H, poi misura. Metà 0 e metà 1. Poi H di nuovo, senza misurare.</p>
+          <details class="more"><summary>Cosa sta succedendo</summary><p>Lo stato è <span data-tex="|\psi\rangle=\cos\frac{\theta}{2}|0\rangle+e^{i\varphi}\sin\frac{\theta}{2}|1\rangle"></span>. Ogni porta è una matrice unitaria 2×2, cioè una rotazione della sfera. Misurando ottieni 0 con probabilità cos²(θ/2), e lo stato collassa. Due porte H di seguito si annullano: è l’<b>interferenza</b>, l’ingrediente di ogni algoritmo quantistico.</p></details>
+        </div>
+      </div>
+    </article>
+
+    <article class="labx" id="labGrover">
+      <div class="lab-head reveal"><span class="num">Q2</span><div><h3>L’algoritmo di Grover</h3><p>Cercare un elemento in un elenco disordinato di N richiede in media N/2 tentativi. Un computer quantistico ne usa circa <em>√N</em>. Scegli il segreto toccando una barra, poi alterna oracolo e diffusione.</p></div></div>
+      <div class="lab">
+        <div class="stage reveal"><canvas id="groverCanvas"></canvas><span class="tag" id="groverTag">sovrapposizione uniforme</span></div>
+        <div class="panel reveal">
+          <label class="ctl">qubit <output id="grNOut">5 qubit · N = 32</output><input type="range" id="grN" min="2" max="7" step="1" value="5"></label>
+          <div class="row"><button class="btn" id="grOracle">1 · Oracolo</button><button class="btn" id="grDiff">2 · Diffusione</button></div>
+          <div class="row"><button class="btn ghost" id="grStep">Iterazione completa</button><button class="btn ghost" id="grMeasure">Misura</button><button class="btn ghost" id="grReset">↺</button></div>
+          <div class="readout"><div><span>iterazioni</span><b id="grIt">0</b></div><div><span>ottimo ≈ π/4·√N</span><b id="grOpt">4</b></div><div><span>P(segreto)</span><b id="grP">3,1%</b></div></div>
+          <p class="mono-out" id="grOut">Il segreto è nascosto. Una ricerca classica servirebbe in media 16 tentativi.</p>
+          <details class="more"><summary>Cosa sta succedendo</summary><p>L’oracolo cambia il segno all’ampiezza del segreto: <span data-tex="|x\rangle\mapsto(-1)^{f(x)}|x\rangle"></span>. La diffusione riflette le ampiezze attorno alla loro media: <span data-tex="\hat U_s=2|s\rangle\langle s|-\mathbb 1"></span>. A ogni giro l’ampiezza del segreto cresce; se esageri, torna a scendere. Per questo contro i computer quantistici si raddoppiano le chiavi (AES-256).</p></details>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><div><p class="foot-t">◍ MIRAGGIO</p><p class="foot-s">di <b>Oblivion0x9</b> · fisica calcolata dal vivo nel browser</p></div><div class="foot-links" id="footLinks"></div></div>
+    <p class="foot-src">Fonti: V. Rubin & K. Ford, <em>Astrophysical Journal</em> (1970) · Planck Collaboration (2018) · D. Clowe et al., Bullet Cluster (2006) · P. Dirac (1928) · C. Anderson, scoperta del positrone (1932) · CERN, esperimento ALPHA e ATLAS/CMS (Higgs, 2012).</p>
+    <div class="foot-bot"><span>© 2026 Vincenzo Cotugno</span><button class="quiet" id="topBtn">↑ torna nella lente</button><span>Napoli</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/bhshader.glsl.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/eqbg.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/darkmatter.js"></script>
+<script src="js/antimatter.js"></script>
+<script src="js/cern.js"></script>
+<script src="js/scales.js"></script>
+<script src="js/trig.js"></script>
+<script src="js/bloch.js"></script>
+<script src="js/grover.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
