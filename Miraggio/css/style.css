@@ -28,6 +28,10 @@ em{font-style:italic;color:var(--cy2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 ::selection{background:rgba(154,108,255,.3)}
 
+/* mute */
+.mute{position:fixed;right:var(--pad);top:calc(12px + env(safe-area-inset-top));z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.6);color:var(--vio2);font-size:16px;line-height:1;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mute.off{color:var(--dim)}
+
 /* bg equazioni + puntini */
 #eqBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #eqBg .bg-eq{position:absolute;left:0;top:0;white-space:nowrap;color:var(--vio2);opacity:0;will-change:transform,opacity}
@@ -197,3 +201,5 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;font:11px var(--mono);color:var(--dim)}
 .quiet{font:12px var(--mono);color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:6px}
 .quiet:hover{color:var(--vio2)}
+
+.nav{padding-right:calc(var(--pad) + 50px)}

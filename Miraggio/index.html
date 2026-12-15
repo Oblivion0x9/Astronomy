@@ -17,6 +17,7 @@
 </head>
 <body>
 
+<button class="mute" id="muteBtn" hidden aria-label="Audio">♪</button>
 <div id="eqBg" aria-hidden="true"></div>
 <nav class="dots" id="dots" aria-label="Sezioni"></nav>
 
@@ -200,9 +201,24 @@
   </div>
 </section>
 
+<section id="spacetime" class="sec" data-dot="Spaziotempo">
+  <div class="wrap">
+    <p class="eyebrow reveal">09 · laboratorio · velocità nello spaziotempo</p>
+    <h2 class="h reveal">TUTTI ALLA STESSA <span class="cy">VELOCITÀ</span></h2>
+    <p class="lead reveal">Nessuno è mai davvero fermo: tutto si muove nello spaziotempo sempre alla stessa velocità, quella della luce. Puoi solo scegliere quanta spenderne nello <b>spazio</b> e quanta nel <b>tempo</b>. Più corri nello spazio, meno te ne resta per il tempo — ed ecco perché il tuo orologio rallenta. La luce la spende tutta nello spazio: per lei il tempo non scorre.</p>
+    <div class="lab solo reveal">
+      <div class="stage wide"><canvas id="stCanvas" class="touch"></canvas><span class="tag" id="stTag">—</span></div>
+      <div class="panel row2">
+        <div class="readout"><div><span>velocità nello spazio</span><b id="stV">—</b></div><div><span>velocità nel tempo</span><b id="stT">—</b></div><div><span>il tuo orologio</span><b id="stClk">—</b></div></div>
+        <label class="ctl">velocità <output id="stVOut">0 c</output><input type="range" id="stB" min="0" max="0.999" step="0.001" value="0"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="quantum" class="sec" data-dot="Quantistica">
   <div class="wrap">
-    <p class="eyebrow reveal">09 · laboratorio · quantistica</p>
+    <p class="eyebrow reveal">10 · laboratorio · quantistica</p>
     <h2 class="h reveal">GIOCA COI <span class="vio">QUBIT</span></h2>
     <p class="lead reveal">La stessa matematica che un giorno romperà la crittografia di oggi. Due esperimenti veri, calcolati nel browser.</p>
 
@@ -254,6 +270,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/core.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/bhshader.glsl.js"></script>
 <script src="js/landing.js"></script>
 <script src="js/eqbg.js"></script>
@@ -264,6 +281,7 @@
 <script src="js/expansion.js"></script>
 <script src="js/scales.js"></script>
 <script src="js/trig.js"></script>
+<script src="js/spacetime.js"></script>
 <script src="js/bloch.js"></script>
 <script src="js/grover.js"></script>
 <script src="js/main.js"></script>
