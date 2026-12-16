@@ -41,7 +41,8 @@
   <div class="hero-stage">
     <canvas id="wormCanvas"></canvas>
     <div class="hero-copy" id="heroCopy">
-      <h1 class="hero-t">MIRAGGIO</h1>
+      <!-- scritta MIRAGGIO nella landing: disattivata (togli questi commenti per riattivarla) -->
+      <!-- <h1 class="hero-t">MIRAGGIO</h1> -->
     </div>
     <div class="hero-say" id="heroSay"></div>
     <div class="scroll-cue" id="cue"><i></i></div>
@@ -216,9 +217,36 @@
   </div>
 </section>
 
+<section id="voyage" class="sec" data-dot="Viaggio">
+  <div class="wrap">
+    <p class="eyebrow reveal">10 · laboratorio · viaggio tra le stelle</p>
+    <h2 class="h reveal">QUANTO È <span class="cy">LONTANO</span>?</h2>
+    <p class="lead reveal">Scegli da dove parti e dove vuoi arrivare. Le distanze nello spazio sono così grandi che i chilometri non bastano più: si misurano in <b>unità astronomiche</b> (la distanza Terra–Sole) e in <b>anni luce</b> (quanto percorre la luce in un anno). Qui vedi quanto impiegherebbe la luce — la cosa più veloce che esista — e quanto ci metterebbe invece un mezzo costruito da noi.</p>
+    <div class="lab solo reveal">
+      <div class="stage wide"><canvas id="voyCanvas" class="touch"></canvas><span class="tag" id="voyTag">—</span></div>
+      <div class="panel">
+        <div class="vsel">
+          <label class="ctl">partenza<select id="voyFrom"></select></label>
+          <span class="varr" aria-hidden="true">→</span>
+          <label class="ctl">arrivo<select id="voyTo"></select></label>
+        </div>
+        <div class="readout">
+          <div><span>distanza</span><b id="voyKm">—</b></div>
+          <div><span>unità astronomiche</span><b id="voyAu">—</b></div>
+          <div><span>anni luce</span><b id="voyLy">—</b></div>
+        </div>
+        <p class="pl" id="voyNote"></p>
+        <div class="lightline l"><span class="cap">la luce impiega</span><b id="voyLight">—</b></div>
+        <label class="ctl">con un mezzo umano<select id="voyShip"></select></label>
+        <div class="lightline s"><span class="cap" id="voyShipCap">col razzo impiega</span><b id="voyShipT">—</b><span class="sub" id="voyShipSub"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="quantum" class="sec" data-dot="Quantistica">
   <div class="wrap">
-    <p class="eyebrow reveal">10 · laboratorio · quantistica</p>
+    <p class="eyebrow reveal">11 · laboratorio · quantistica</p>
     <h2 class="h reveal">GIOCA COI <span class="vio">QUBIT</span></h2>
     <p class="lead reveal">La stessa matematica che un giorno romperà la crittografia di oggi. Due esperimenti veri, calcolati nel browser.</p>
 
@@ -282,6 +310,7 @@
 <script src="js/scales.js"></script>
 <script src="js/trig.js"></script>
 <script src="js/spacetime.js"></script>
+<script src="js/voyage.js"></script>
 <script src="js/bloch.js"></script>
 <script src="js/grover.js"></script>
 <script src="js/main.js"></script>
