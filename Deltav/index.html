@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>DELTA-V · meccanica orbitale</title>
+<meta name="description" content="DELTA-V: la meccanica orbitale resa visibile. Simulazioni interattive — dal cannone di Newton alle manovre tra le orbite.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%239a6cff' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%236cc0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="dots" id="dots" aria-label="Sezioni"></nav>
+
+<header class="nav" id="nav">
+  <a href="#cannon" class="brand" data-go="#cannon">△ DELTA-V</a>
+  <nav class="nav-links">
+    <a href="#cannon" data-go="#cannon">cannone</a>
+    <a href="#sandbox" data-go="#sandbox">sandbox</a>
+    <a href="#kepler" data-go="#kepler">Keplero</a>
+    <a href="#hohmann" data-go="#hohmann">Hohmann</a>
+    <a href="#escape" data-go="#escape">fuga</a>
+  </nav>
+  <span class="nav-stato" id="navStato"><i></i><b></b></span>
+</header>
+
+<main>
+
+<section id="hero" data-dot="DELTA-V">
+  <canvas id="heroCv"></canvas>
+  <div class="hero-copy">
+    <p class="hero-k">meccanica orbitale</p>
+    <h1 class="hero-t">DELTA-V</h1>
+    <p class="hero-s">La fisica di ciò che gira, cade e sfugge — resa visibile. Niente formule da subire: la muovi con le mani.</p>
+  </div>
+  <div class="scroll-cue"><i></i>scorri</div>
+</section>
+
+<section id="cannon" class="sec" data-dot="Cannone di Newton">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 · esperimento · il cannone di Newton</p>
+    <h2 class="h reveal">CADERE <span class="cy">SENZA</span> ARRIVARE</h2>
+    <p class="lead reveal">Newton immaginò un cannone su una montagna altissima. Spara piano e la palla ricade poco lontano. Spara più forte e cade più lontano. Ma se la spari <b>abbastanza</b> forte, la Terra le curva sotto esattamente quanto lei scende: cade per sempre senza toccare mai il suolo. Questa è un'orbita. Alza la velocità e guarda la traiettoria cambiare natura.</p>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="cannonCv"></canvas><span class="tag" id="cnTag">—</span></div>
+      <div class="panel">
+        <label class="ctl">velocità di lancio <span class="cval" id="cnV">8,5 km/s</span>
+          <input type="range" id="cnSpeed" min="3" max="12" step="0.05" value="8.5">
+        </label>
+        <div class="readout">
+          <div><span>regime</span><b id="cnReg">—</b></div>
+          <div><span>periodo orbitale</span><b id="cnT">—</b></div>
+          <div><span>apogeo (punto più alto)</span><b id="cnApo">—</b></div>
+          <div><span>perigeo (punto più basso)</span><b id="cnPer">—</b></div>
+        </div>
+        <div class="chips">
+          <span class="chip">in orbita da <b>~7,9 km/s</b></span>
+          <span class="chip">fuga a <b>11,2 km/s</b></span>
+        </div>
+        <p class="pl">Sotto i 7,9 km/s la palla ricade; sopra, resta in orbita; oltre gli 11,2 km/s sfugge del tutto alla gravità terrestre. Sono le velocità reali: valgono per l'ISS come per una pietra.</p>
+      </div>
+    </div>
+    <div class="fact reveal"><span>il punto</span><p>Un satellite non è "sospeso": sta <b>cadendo</b> continuamente verso la Terra. Va solo così veloce di lato che la Terra gli curva via da sotto. Orbitare è mancare il pianeta per sempre.</p></div>
+  </div>
+</section>
+
+<section id="sandbox" class="sec" data-dot="Sandbox">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 · simulatore · sandbox orbitale</p>
+    <h2 class="h reveal">LANCIA <span class="cy">TU</span></h2>
+    <p class="lead reveal">Qui comandi tu. Trascina dal punto in cui vuoi far partire una sonda, nella direzione e con la spinta che preferisci: più lungo il trascinamento, più veloce parte. Poi lasciala andare e guarda che orbita nasce. Prova a trovare un'orbita chiusa, o a farla precipitare sul pianeta.</p>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="sbCv"></canvas><span class="tag" id="sbTag">—</span></div>
+      <div class="panel">
+        <p class="pl">Trascina sul riquadro per lanciare: il punto di partenza è dove premi, la freccia è la velocità iniziale. Ne puoi mettere in volo diverse insieme e confrontarle.</p>
+        <div class="row"><button class="btn ghost" id="sbClear">pulisci tutto</button></div>
+        <div class="chips"><span class="chip">trascino corto → <b>orbita piccola o caduta</b></span><span class="chip">trascino lungo → <b>orbita ampia o fuga</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kepler" class="sec" data-dot="Keplero">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 · legge · le aree di Keplero</p>
+    <h2 class="h reveal">VELOCE <span class="cy">VICINO</span>, LENTA LONTANO</h2>
+    <p class="lead reveal">Keplero scoprì che un pianeta non viaggia a velocità costante: accelera quando è vicino al Sole e rallenta quando è lontano. La sua seconda legge lo dice con eleganza: la linea che unisce pianeta e Sole spazza <b>aree uguali in tempi uguali</b>. Guarda gli spicchi: hanno tutti la stessa area, ma vicino al Sole sono corti e larghi, lontano lunghi e stretti.</p>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="kpCv"></canvas><span class="tag" id="kpTag">—</span></div>
+      <div class="panel">
+        <label class="ctl">eccentricità dell'orbita <span class="cval" id="kpEv">0,50</span>
+          <input type="range" id="kpE" min="0" max="0.8" step="0.05" value="0.5"></label>
+        <div class="readout">
+          <div><span>più veloce al perielio</span><b id="kpRatio">—</b></div>
+          <div><span>distanza perielio : afelio</span><b id="kpPeri">—</b></div>
+        </div>
+        <p class="pl">A eccentricità 0 l'orbita è un cerchio e la velocità è costante. Più la alzi, più l'orbita si allunga e più netta è la differenza tra il punto vicino e quello lontano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hohmann" class="sec" data-dot="Hohmann">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 · manovra · trasferimento di Hohmann</p>
+    <h2 class="h reveal">CAMBIARE <span class="cy">ORBITA</span></h2>
+    <p class="lead reveal">Per salire da un'orbita bassa a una più alta non si "sale" e basta: servono due accensioni. La prima ti butta su un'ellisse di passaggio; arrivato in cima, la seconda ti circolarizza sull'orbita alta. È il trasferimento di Hohmann, il modo più economico di spostarsi — e il <b>delta-v</b> è esattamente il prezzo, in velocità, che paghi. Scegli la quota di arrivo e lancia la manovra.</p>
+    <div class="lab reveal">
+      <div class="stage"><canvas id="hmCv"></canvas><span class="tag" id="hmTag">—</span></div>
+      <div class="panel">
+        <label class="ctl">quota dell'orbita di arrivo <span class="cval" id="hmAltv">35.786 km</span>
+          <input type="range" id="hmAlt" min="800" max="42000" step="100" value="35786"></label>
+        <div class="readout">
+          <div><span>Δv · 1ª accensione</span><b id="hmDv1">—</b></div>
+          <div><span>Δv · 2ª accensione</span><b id="hmDv2">—</b></div>
+          <div><span>Δv totale</span><b id="hmDvT">—</b></div>
+          <div><span>tempo di trasferimento</span><b id="hmT">—</b></div>
+        </div>
+        <div class="row"><button class="btn" id="hmGo">esegui manovra</button></div>
+        <p class="pl">35.786 km è la quota geostazionaria: lì un satellite gira alla stessa velocità con cui ruota la Terra, e dal suolo sembra fermo nel cielo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="escape" class="sec" data-dot="Velocità di fuga">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 · soglia · velocità di fuga</p>
+    <h2 class="h reveal">LA <span class="cy">VIA D'USCITA</span></h2>
+    <p class="lead reveal">C'è una velocità oltre la quale non ricadi più: scappi via per sempre. Dipende solo da quanta massa ha il corpo e da quanto sei vicino al suo centro. Sulla Terra sono 11,2 km/s; su un buco nero diventa la velocità della luce — ed è per questo che nemmeno la luce ne esce.</p>
+    <div class="lab reveal">
+      <div class="panel">
+        <label class="ctl">corpo celeste<select id="escSel"></select></label>
+        <div class="bignum"><span class="cap">velocità di fuga</span><b id="escBig">—</b><span class="s" id="escSub">—</span></div>
+      </div>
+      <div class="panel"><div class="bars" id="escBars"></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-t">△ DELTA-V</div>
+        <div class="foot-s">meccanica orbitale, resa visibile · di Oblivion0x9</div>
+      </div>
+      <div class="foot-links" id="footLinks"></div>
+    </div>
+    <div class="foot-bot"><span>© <span id="yr"></span> Oblivion0x9</span><button id="topBtn">↑ torna su</button></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/cannon.js"></script>
+<script src="js/sandbox.js"></script>
+<script src="js/kepler.js"></script>
+<script src="js/hohmann.js"></script>
+<script src="js/escape.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
